@@ -301,8 +301,8 @@ onUnmounted(() => {
 .case-progress-ring {
   position: relative;
   z-index: 1;
-  width: 76px;
-  height: 76px;
+  width: 56px;
+  height: 56px;
   margin: auto;
   border-radius: 50%;
   background: var(--surface);
@@ -327,7 +327,7 @@ onUnmounted(() => {
     display: block;
   }
   .case-progress-ring {
-    flex: 0 0 76px;
+    flex: 0 0 56px;
     margin: 0;
     background: transparent;
   }
