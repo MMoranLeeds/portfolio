@@ -3,8 +3,6 @@ import { projectCover } from "../shared/coverImages";
 import type { Project } from "@/types/project";
 import { onboardingImage } from "./images";
 
-// Early feedback and session metrics supplied by Matt; exact survey scale anchors were not supplied.
-// Completion time is the fastest observed submission, not a mean or controlled comparison.
 import mobileFallback from "@/assets/images/mobile-placeholders/fruugo-merchant-onboarding.svg";
 
 export const onboardingProject: Project = {
@@ -13,9 +11,9 @@ export const onboardingProject: Project = {
     rationale:
       "Reduce the effort of applying to sell on Fruugo, while retaining the information teams needed to assess new merchants.",
     evaluation:
-      "Moved integration questions to a later stage, clarified guidance and designed around a 10-minute target informed by competitor research. Reviewed Hotjar recordings, GA4 journeys and an early post-launch survey with 24 responses.",
+      "Moved integration questions to a later stage and clarified guidance. Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
     outcome:
-      "Average Hotjar session duration was 10m 04s over 12 months, close to the 10-minute target and distinct from application completion time. Early survey feedback rated completion effort 4.5/5 and perceived time 4.3/5. The fastest observed application reached submission in 8m 7s, compared with earlier reports of around 20 minutes or more on the old form.",
+      "Delivered a redesigned merchant application with clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage. Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
     period: "Q4 2025",
   },
   mobile: {
@@ -38,7 +36,7 @@ export const onboardingProject: Project = {
     summary:
       "Simplifying B2B onboarding for merchants and the teams assessing their applications.",
     outcome:
-      "Designed around a 10-minute target. Average Hotjar session duration was 10m 04s over 12 months, distinct from application completion time. Early survey feedback rated completion effort 4.5/5.",
+      "Delivered clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage.",
     alt: "Desktop homepage for Fruugo's merchant application.",
     header: {
       label: "",
@@ -56,7 +54,7 @@ export const onboardingProject: Project = {
   status: "Live, with ongoing post-launch review",
   tags: ["B2B onboarding", "Data-informed design", "Cross-team delivery"],
   seoDescription:
-    "How Matthew Moran redesigned Fruugo’s B2B merchant onboarding, connecting merchant research, internal review workflows and shared data, with observed completion-time and survey evidence.",
+    "How Matthew Moran redesigned Fruugo’s B2B merchant onboarding, connecting clearer guidance, manageable document uploads and the information teams need to review applications.",
   cover: {
     cardBackground,
     ...projectCover("fruugo-merchant-onboarding"),
@@ -79,7 +77,7 @@ export const onboardingProject: Project = {
       id: "contribution",
       title: "My role and collaboration",
       paragraphs: [
-        "I worked with Product, Sales, Account Management, Technical Integration and Engineering to simplify the application. I used completion-time evidence to help agree which information was needed to assess a merchant and which could wait until integration.",
+        "I worked with Product, Sales, Account Management, Technical Integration and Engineering to simplify the application and agree which information belonged at each stage.",
         "I led the form design changes and used Hotjar recordings and GA4 journey data to refine the implementation. The work also involved coordinating with process automation engineers so teams could access information already provided.",
       ],
     },
@@ -104,7 +102,7 @@ export const onboardingProject: Project = {
           title: "Agree what belongs in the application",
           paragraphs: [
             "The hardest decision was agreeing which questions to remove or move. Sales wanted enough information to assess prospective merchants, while Technical Integration wanted the details needed to connect their systems. Both teams had valid needs, but collecting everything upfront made the application longer before a merchant had been assessed.",
-            "I brought completion-time evidence into those discussions to show the effort we were asking of merchants. This helped us agree that the application should capture enough information to assess their suitability, with further technical details collected during direct contact with the integration team. Those conversations would still be needed even if the merchant had answered the questions earlier.",
+            "I brought the application journey into those discussions to make the effort required visible. This helped us agree that the application should capture enough information to assess suitability, with further technical details collected during direct contact with the integration team.",
             "Moving questions also meant making sure teams could access information already provided. I worked with the engineering team responsible for process automation on a shared data flow between the CRM and internal tools. The approach kept merchant information in sync across systems, with teams requesting additional details when they were needed.",
           ],
         },
@@ -182,29 +180,29 @@ export const onboardingProject: Project = {
       id: "delivery",
       title: "Delivery and outcomes",
       paragraphs: [
-        "Working with the process automation engineers and the teams responsible for review, verification and integration, we connected application data with Salesforce, Monday.com and in-house tools. Keeping the information in sync gave teams a shared source of merchant data and reduced manual handling as applications progressed.",
-        "The early post-launch Hotjar survey received 24 responses. Merchants gave positive average ratings for the effort required and how long completion felt.",
-        "A Hotjar recording showed a merchant start a brand-new application and submit it for verification in 8 minutes 7 seconds, the quickest observed after launch. Previous applicants had been reported as taking around 20 minutes or more on the old form. This is an observed end-to-end completion, not an average or a controlled before-and-after comparison.",
-        "Hotjar average session duration was 10 minutes 21 seconds shortly after deployment. The 12-month view reviewed in November 2026 showed 10 minutes 4 seconds. These figures can include incomplete applications and people returning later, so they do not establish average end-to-end application completion time.",
+        "I worked with Engineering to connect application information with the CRM and relevant internal tools, helping teams access information merchants had already provided as applications progressed.",
+        "Delivered a redesigned merchant application with clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage.",
+        "I reviewed complete application journeys to identify remaining friction.",
+        "Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
       ],
       evidence: [
         {
-          value: "4.5 / 5",
-          label: "Perceived completion effort",
+          value: "Clearer guidance",
+          label: "Financial details",
           detail:
-            "Average effort rating from the early post-launch Hotjar survey, with 24 total responses.",
+            "Expanded labels and contextual guidance explain required information.",
         },
         {
-          value: "4.3 / 5",
-          label: "Perceived time to complete",
+          value: "Manageable uploads",
+          label: "Document preparation",
           detail:
-            "Average rating for how long completion felt, from the same survey.",
+            "Grouped document titles, upload controls and progress in one view.",
         },
         {
-          value: "8m 7s",
-          label: "Fastest observed submission",
+          value: "Staged information",
+          label: "Application scope",
           detail:
-            "Quickest start-to-finish application in the early Hotjar review, rather than the average completion time.",
+            "Moved technical integration questions to the stage where teams need them.",
         },
       ],
     },

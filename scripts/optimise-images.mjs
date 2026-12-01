@@ -1,3 +1,4 @@
+import { removeRetiredPortfolioAssets } from "./remove-retired-portfolio-assets.mjs";
 import { readdir, mkdir, rm, rename, writeFile } from "node:fs/promises";
 import { watch } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ async function listImages(directory) {
 }
 
 async function optimise() {
+  await removeRetiredPortfolioAssets();
   await mkdir(originals, { recursive: true });
   const sources = [
     ...(await listImages(originals)).map((source) => ({

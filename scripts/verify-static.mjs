@@ -250,27 +250,20 @@ assert(
 assert(homepage.includes("internal checkout testing"));
 assert(sitemap.includes("/work/fruugo-merchant-onboarding"));
 for (const text of [
-  "24 responses",
-  "4.5 / 5",
-  "4.3 / 5",
-  "8m 7s",
-  "Fastest observed submission",
-  "Monday.com",
-  "Salesforce",
+  "Clearer guidance",
+  "Manageable uploads",
+  "Staged information",
+  "CRM",
 ]) {
-  assert(onboarding.includes(text), `Onboarding evidence missing: ${text}`);
+  assert(
+    onboarding.includes(text),
+    `Onboarding delivery evidence missing: ${text}`,
+  );
 }
 assert(
-  onboarding.includes(
-    "not an average or a controlled before-and-after comparison",
-  ),
+  !/\b\d+ responses|\b[1-5]\.\d+\s*\/\s*5|\b\d+m\s+\d+s/.test(onboarding),
+  "Onboarding must omit internal survey and timing figures",
 );
-assert(
-  onboarding.includes(
-    "do not establish average end-to-end application completion time",
-  ),
-);
-assert(!onboarding.includes("60%"));
 assert(!onboarding.includes('id="case-sources"'));
 assert(!onboarding.includes('href="#source-'));
 console.log(
@@ -448,10 +441,14 @@ const consent = await readFile(
 );
 assert(homepage.includes('href="/work/fruugo-cookie-consent"'));
 assert(sitemap.includes("/work/fruugo-cookie-consent"));
-assert(consent.includes("66.3%") && consent.includes("76.3%"));
-assert(/76[–-]79%/.test(consent));
-assert(consent.includes("rather than user-level randomisation"));
-assert(!consent.includes("9% uplift"));
+assert(consent.includes("not randomised at individual-user level"));
+assert(consent.includes("Staged evaluation"));
+assert(
+  !/\b\d+\.\d+%|\d+-percentage-point|Production [AB]|\b\d{1,2} (?:March|April) 2026/.test(
+    consent,
+  ),
+  "Consent must omit internal figures, environment labels and dates",
+);
 assert(!consent.includes("fruugo.slack.com"));
 assert(!consent.includes("Desktop comparison · Images to add"));
 assert(!consent.includes("Mobile comparison · Images to add"));
@@ -515,4 +512,47 @@ for (const match of android.matchAll(/href="#(source-[^"]+)"/g)) {
 }
 console.log(
   "Native Android study, honest status, images and eight-study navigation passed.",
+);
+
+// Check all user-facing routes, including metadata and the CV, for retired results.
+for (const file of [
+  "dist/index.html",
+  "dist/cv/index.html",
+  "dist/work/fruugo-cookie-consent/index.html",
+  "dist/work/fruugo-merchant-onboarding/index.html",
+]) {
+  const html = await readFile(file, "utf8");
+  assert(
+    !/\b\d+ percentage points|\d+-percentage-point|\b\d+\.\d+%|\b[1-5]\.\d+\s*\/\s*5|\b\d+m\s+\d+s/.test(
+      html,
+    ),
+    `Retired performance figures in ${file}`,
+  );
+}
+assert(
+  !/merchant-(?:english|chinese)-(?!detail)[A-Za-z0-9_-]+\.webp/.test(
+    localisation,
+  ),
+  "Localisation must not link full dashboards",
+);
+assert(!localisation.includes("full English dashboard"));
+assert(!localisation.includes("full translated dashboard"));
+for (const language of ["english", "chinese"]) {
+  const stem = `merchant-${language}`;
+  const fs = await import("node:fs/promises");
+  for (const base of [
+    "src/assets/images/original/localisation",
+    "src/assets/images/dist/localisation",
+  ]) {
+    const names = await fs.readdir(base);
+    assert(
+      !names.some((name) =>
+        new RegExp(`^${stem}(?:-(?:320|640|960))?\\.(?:png|webp)$`).test(name),
+      ),
+      `Retired dashboard remains in ${base}`,
+    );
+  }
+}
+console.log(
+  "Confidentiality checks passed for public copy, metadata and retired dashboard assets.",
 );

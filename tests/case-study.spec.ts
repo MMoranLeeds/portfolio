@@ -118,9 +118,9 @@ test("all cards expose outcomes and their articles explain rationale and evaluat
   }
   await page.goto("/work/fruugo-merchant-onboarding");
   await expect(page.locator(".case-overview")).toContainText(
-    "10m 04s over 12 months",
+    "clearer financial guidance",
   );
   await expect(page.locator("#main-content")).toContainText(
-    "do not establish average end-to-end application completion time",
+    "Post-launch evaluation combined merchant feedback",
   );
 });

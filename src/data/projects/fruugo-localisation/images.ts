@@ -3,7 +3,11 @@ import type { ProjectImage } from "@/types/project";
 
 const files = import.meta.glob<string>(
   "/src/assets/images/dist/localisation/*.webp",
-  { eager: true, query: "?url", import: "default" },
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
 );
 const dimensions: Record<string, { width: number; height: number }> = metadata;
 type ImageName =
@@ -17,8 +21,6 @@ type ImageName =
   | "footer-after"
   | "merchant-picker"
   | "merchant-unsaved-changes"
-  | "merchant-english"
-  | "merchant-chinese"
   | "merchant-english-detail"
   | "merchant-chinese-detail";
 

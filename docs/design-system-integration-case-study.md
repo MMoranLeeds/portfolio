@@ -151,7 +151,7 @@ The card uses the optional artwork presentation to select a fallback wallpaper. 
 
 The design-system card now includes the calendar text-contrast result alongside the connection made available to Design and Frontend. Section 04 includes a direct case-study link through the existing section-link pattern. The FAB sequence is numbered 1–5; the calendar remains 1–4. Localisation copy uses the portfolio’s established 40+ countries figure.
 
-The onboarding card now leads with the 10-minute design target and the 12-month average Hotjar session duration of 10m 04s. It explicitly distinguishes session duration from application completion time. The fastest observed completed application remains supporting evidence inside that case study.
+The onboarding card describes the delivered application changes. Internal survey and timing figures are omitted from the public copy.
 
 The Huugo card leads with the Netherlands marketplace launch and initial assistant adoption. The case study retains the standalone proof-of-concept GTV-to-model-spend ratio in its original reporting context, separate from marketplace findings.
 

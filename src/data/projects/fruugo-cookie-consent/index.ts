@@ -47,28 +47,26 @@ export const cookieConsentProject: Project = {
   title: "Cookie consent at Fruugo",
   category: "Fruugo · Optimising cookie consent",
   summary:
-    "A/B testing a redesigned modal for a high-traffic consent touchpoint - securing a 10-percentage-point lift in acceptance that sustained through worldwide rollout.",
+    "Redesigning a high-traffic consent touchpoint through clearer wording, visible choices and staged production evaluation before worldwide rollout.",
   role: "UX discovery, interaction design, UI copy, design rationale and Legal liaison",
-  status: "Live worldwide since 7 April 2026",
+  status: "Live worldwide",
   tags: ["A/B testing", "Behavioural analysis", "Cross-team influence"],
   seoDescription:
-    "How Matthew Moran led Fruugo's cookie consent redesign, using behavioural data, Legal collaboration and country-based A/B testing before worldwide rollout.",
+    "How Matthew Moran led Fruugo’s cookie consent redesign, combining clearer choices, cross-functional review and staged production evaluation before worldwide rollout.",
   card: {
     summary:
       "Making cookie choices clearer through revised wording and visual hierarchy.",
     outcome:
-      "Acceptance was 10 percentage points higher in the initial comparison, with improvement sustained after worldwide rollout.",
+      "Delivered clearer consent choices across the marketplace through revised wording, visible alternatives and staged evaluation.",
   },
   overview: {
     rationale:
       "Improve optional-cookie opt-in on a high-traffic consent touchpoint, while keeping rejection visible and straightforward.",
     evaluation:
-      "Revised the wording and visual hierarchy, then compared acceptance rates across country-based production groups, with Data Science reviewing advertising and transaction effects. The groups were not randomised at user level.",
+      "Compared the existing and redesigned experiences across separate production environments, alongside broader evaluation with Product and Data Science. The comparison was not randomised at individual-user level.",
     outcome:
-      "The first comparison recorded 66.3% acceptance with the old modal and 76.3% with the redesign. The improvement held as more markets joined, with both production environments reaching 76–79% after global rollout.",
-    period: "November 2025 to April 2026",
-    launchDate: "2026-04-07",
-    launchLabel: "7 April 2026 · Worldwide rollout",
+      "Delivered a redesigned consent experience across Fruugo’s global marketplace, with clearer wording, a stronger visual hierarchy and visible access to acceptance, rejection and detailed preferences. The release combined cross-functional review with staged production evaluation.",
+    period: "Completed project · Live worldwide",
   },
   cover: {
     cardBackground,
@@ -92,7 +90,7 @@ export const cookieConsentProject: Project = {
     width: 1200,
     height: 630,
     type: "image/png",
-    alt: "Cookie consent at Fruugo, a case study by Matthew Moran. A 10-percentage-point initial acceptance difference followed by worldwide rollout.",
+    alt: "Cookie consent at Fruugo, a case study by Matthew Moran. Clearer choices, staged evaluation and worldwide delivery.",
   },
   sections: [
     {
@@ -107,16 +105,16 @@ export const cookieConsentProject: Project = {
       id: "contribution",
       title: "My role and collaboration",
       paragraphs: [
-        "I led the UX work, owning discovery, the desktop and mobile designs, UI copy and the rationale behind the changes. I worked directly with Legal on transparency and dark-pattern concerns, and supported the Shop product team through implementation, QA and the review of results.",
-        "Frontend engineers built the modal and QA tested it. Product coordinated delivery and the experiment with Data Science, who selected the initial countries and assessed the wider advertising and transaction effects. My responsibility was to connect the shopper experience with those business and delivery requirements.",
+        "I led the UX work, owning discovery, the desktop and mobile designs, UI copy and the rationale behind the changes. I collaborated with Legal to review the wording and presentation of consent choices, keeping optional-cookie rejection visible and straightforward.",
+        "Frontend engineers built the modal and QA tested it. Product coordinated delivery and evaluation with Data Science. My responsibility was to connect the shopper experience with business and delivery requirements.",
       ],
     },
     {
       id: "research",
       title: "What the behavioural evidence showed",
       paragraphs: [
-        "The pre-release dashboard recorded around 64,500 consent submissions over seven days. Only four selected an analytics-only or advertising-only combination. Almost every recorded decision was therefore accept or reject in that snapshot. This supported prioritising a clear first decision, while retaining access to more detailed preferences.",
-        "That all-traffic snapshot recorded 69.7% acceptance. The later experiment control recorded 66.3%, covering a different period and country mix. I kept those figures separate rather than combining the most favourable baseline and result. Reviews across Fruugo products also exposed inconsistent policy access, terminology and keyboard interaction that needed coordination beyond the visual redesign.",
+        "I reviewed how shoppers used the existing consent controls to inform the hierarchy of the initial choice and the route into detailed preferences.",
+        "I considered policy access, terminology and keyboard interaction alongside the visual redesign, so the review covered how people understood and operated the controls.",
       ],
     },
     {
@@ -131,7 +129,7 @@ export const cookieConsentProject: Project = {
           title: "Give the main decision a clearer hierarchy",
           paragraphs: [
             "I replaced the three competing filled buttons with one filled Fruugo-blue Accept all cookies action and outlined alternatives. On desktop, the primary action aligned with the controls on the right. Reject optional cookies remained visible alongside the other actions, with the same button height and a one-click choice, rather than being hidden behind a preferences screen.",
-            "This intentionally gave acceptance more visual emphasis. I brought that choice into Legal's review alongside the wording and available alternatives, making the balance between persuasion and user choice part of the design discussion.",
+            "This gave acceptance more visual emphasis while keeping the alternative actions visible. I considered that hierarchy alongside clear wording and straightforward access to each choice.",
           ],
           ...evidenceImages(
             ["desktop-before", "desktop-after"],
@@ -144,7 +142,7 @@ export const cookieConsentProject: Project = {
           title: "Explain the choice accurately",
           paragraphs: [
             "I changed Decline all to Reject optional cookies and separated necessary cookies from optional uses in the copy. The revised content introduced the shopping context, explained how long the preference would be saved and retained access to the Cookie Policy. Customise preferences remained available for people wanting more control.",
-            "I worked through Legal's review of button display and language, updating the designs in response. More detailed cookie information was scoped separately, so this release did not depend on presenting the entire cookie inventory in the first interaction.",
+            "I collaborated with Legal on the wording and presentation of consent choices, and retained access to detailed preferences and the Cookie Policy.",
           ],
           ...evidenceImages(
             ["mobile-before", "mobile-after"],
@@ -156,7 +154,7 @@ export const cookieConsentProject: Project = {
           id: "localisation",
           title: "Account for language before and after build",
           paragraphs: [
-            "I explored the designs across four languages in Figma to check text expansion, and the release included language selection within the modal. During test expansion, missing strings appeared in several locales and required an engineering hotfix. This reinforced the distinction between checking a translated layout in design and verifying the actual translation files in production.",
+            "I explored translated content in Figma to check text expansion. The evaluation reinforced the importance of verifying translated content in the implemented experience alongside reviewing the design.",
           ],
         },
       ],
@@ -165,24 +163,24 @@ export const cookieConsentProject: Project = {
       id: "validation",
       title: "Testing in production",
       paragraphs: [
-        "The country-based A/B test began on 17 March 2026. New Zealand, Ireland and Finland received the redesign through Production B, while Production A retained the old modal in other markets. Grafana reporting split consent submissions by environment. The primary measure was the share selecting Accept all, with Data Science monitoring advertising and transaction effects.",
-        "This was an environment split by country, rather than user-level randomisation. Country differences, concurrent tracking changes and a service disruption limited causal interpretation. The results supported a practical rollout decision; they did not establish a significance level or isolate the contribution of each individual design change.",
+        "The existing and redesigned experiences ran across separate production environments before a staged rollout. I worked with Product and Data Science to consider consent behaviour alongside wider commercial measures, rather than treating acceptance alone as the definition of success.",
+        "The comparison was not randomised at individual-user level, which limited causal interpretation. Measurement consistency and implementation checks remained important when evaluating the experience.",
       ],
       steps: [
         {
-          title: "18 March · Initial comparison",
+          title: "Initial comparison",
           description:
-            "Accept all was 66.3% in the control and 76.3% in the new-modal group, a difference of 10 percentage points.",
+            "Compare the existing and redesigned consent experiences across separate production environments.",
         },
         {
-          title: "24–25 March · Expansion",
+          title: "Staged expansion",
           description:
-            "Switzerland, Sweden and Austria joined the new-modal environment. Acceptance reached about 78%, compared with about 66% in the remaining control markets.",
+            "Expand the release in stages, with implementation and measurement checks alongside evaluation.",
         },
         {
-          title: "7–13 April · Worldwide rollout",
+          title: "Worldwide rollout",
           description:
-            "The new modal reached all markets on 7 April. By 13 April, both environments recorded 76–79% acceptance, supporting the earlier improvement beyond the initial test countries.",
+            "Release the redesigned consent experience across the marketplace following the staged evaluation.",
         },
       ],
     },
@@ -190,27 +188,25 @@ export const cookieConsentProject: Project = {
       id: "delivery",
       title: "Delivery and outcomes",
       paragraphs: [
-        "The redesigned modal recorded a 10-percentage-point higher acceptance rate in the initial comparison, rising from 66.3% to 76.3%. Following worldwide rollout on 7 April 2026, acceptance reached 76–79% across both production environments by 13 April, supporting a sustained improvement beyond the original test markets. These rates measure the share of recorded consent submissions selecting Accept all.",
-        "Data Science's final assessment was positive for advertising clicks, impressions and gross transaction value, without assigning a dependable percentage to the GTV change. I kept that distinction between the observed consent result and the more complex commercial effect. The modal's button treatment also informed the wider Marketplace button styles, which another designer developed into the shared pattern.",
+        "Delivered a redesigned consent experience across Fruugo’s global marketplace, with clearer wording, a stronger visual hierarchy and visible access to acceptance, rejection and detailed preferences.",
+        "The release combined cross-functional review with staged production evaluation. I worked with Product and Data Science to consider consent behaviour alongside wider commercial measures.",
       ],
       evidence: [
         {
-          value: "+10pp",
-          label: "Initial acceptance difference",
-          detail:
-            "66.3% control versus 76.3% new modal on 18 March 2026. Country-based groups, measured as a share of consent submissions.",
+          value: "Clearer choices",
+          label: "Consent wording",
+          detail: "Distinguished necessary cookies from optional uses.",
         },
         {
-          value: "76–79%",
-          label: "Acceptance after rollout",
-          detail:
-            "Share of recorded consent submissions selecting Accept all in both production environments on 13 April 2026, after worldwide rollout.",
+          value: "Staged evaluation",
+          label: "Production comparison",
+          detail: "Compared experiences before expanding the release.",
         },
         {
-          value: "Worldwide",
-          label: "Production rollout",
+          value: "Worldwide delivery",
+          label: "Marketplace rollout",
           detail:
-            "Released across Fruugo's marketplace on 7 April 2026 following the staged experiment.",
+            "Implemented the redesigned consent experience across the marketplace.",
         },
       ],
     },
@@ -218,8 +214,8 @@ export const cookieConsentProject: Project = {
       id: "learning",
       title: "What I took forward",
       paragraphs: [
-        "This work showed how a small, repeated interaction can connect UX quality with a wider business objective. Behavioural data helped focus the first decision, Legal collaboration shaped the alternatives and language, and production testing provided a stronger basis for rollout than visual preference alone.",
-        "I would separate the effects of wording and hierarchy in a follow-up experiment, alongside research into whether shoppers understand each choice. Further work on detailed cookie information also needs its own scope and validation. A higher acceptance rate is useful evidence, but it does not by itself demonstrate understanding or settle every privacy question.",
+        "This work showed how a small, repeated interaction can connect UX quality with a wider business objective. Reviewing behaviour, collaborating across disciplines and evaluating the implemented experience provided a practical basis for delivery.",
+        "I would evaluate wording and hierarchy separately in future work, alongside research into whether shoppers understand each choice. Consent behaviour alone does not demonstrate understanding.",
       ],
     },
   ],

@@ -261,20 +261,16 @@ export const localisationProject: Project = {
                 "merchant-english-detail",
                 "English · dashboard task cards",
                 "English dashboard cards for Pending orders, Open enquiries, Disputes and Boost my sales, with instructions and View actions.",
-                "The same operational tasks before switching language. Open the image to see the full English dashboard.",
+                "The same operational tasks before switching language. The enlarged image retains this task-card crop.",
               ),
-              fullSrc: localisationImage("merchant-english", "", "", "")
-                .fullSrc,
             },
             {
               ...localisationImage(
                 "merchant-chinese-detail",
                 "Simplified Chinese · after language change",
                 "The same dashboard task cards in Simplified Chinese, with translated order, enquiry and dispute instructions and actions.",
-                "Task headings, guidance and actions adapt together. Open the image to see the full translated dashboard, including navigation and header controls.",
+                "Task headings, guidance and actions adapt together. The enlarged image retains this task-card crop, excluding the wider dashboard.",
               ),
-              fullSrc: localisationImage("merchant-chinese", "", "", "")
-                .fullSrc,
             },
           ],
         },
