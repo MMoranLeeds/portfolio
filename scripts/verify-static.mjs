@@ -191,7 +191,12 @@ assert(!homepage.includes("Putting this into practice: Huugo from Fruugo"));
 assert(huugo.includes("From character design to an agent-supported workflow"));
 assert(huugo.includes("Prove the shopping journey before integrating"));
 assert(huugo.includes("Netherlands"));
-assert(huugo.includes("391"));
+assert(huugo.includes("Live marketplaces worldwide"));
+assert(huugo.includes("10 marketplaces worldwide"));
+for (const retiredCopy of ["£18.38", "£1,011", "23.9%", "RTB House"]) {
+  assert(!huugo.includes(retiredCopy));
+  assert(!homepage.includes(retiredCopy));
+}
 assert(
   !huugo.includes(
     "Proposed next phase work includes Marketplace homepage integration",

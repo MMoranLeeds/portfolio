@@ -11,7 +11,8 @@ export const huugoProject: Project = {
   summary:
     "Taking a standalone AI shopping proof of concept into Fruugo’s marketplace, with contextual entry points, a coherent fallback and reusable campaign workflows.",
   role: "UX research and design, front-end implementation, identity and AI creative workflows",
-  status: "Live across 10 markets · Black Friday campaign delivered · Further campaign pages in progress",
+  status:
+    "Live across 10 marketplaces worldwide · Black Friday campaign delivered",
   tags: [
     "AI creative workflows",
     "Front-end implementation",
@@ -23,10 +24,10 @@ export const huugoProject: Project = {
     "How Matthew Moran took Huugo from a standalone AI shopping proof of concept into Fruugo’s marketplace, combining UX, frontend delivery, staged rollout and reusable campaign workflows.",
   card: {
     summary:
-      "Taking a proven standalone AI shopping concept into the marketplace, with contextual discovery and a coherent fallback.",
+      "Taking a standalone AI shopping concept into a live marketplace experience, with contextual discovery and a coherent fallback.",
     outcome:
-      "The standalone campaign recorded £18.38 GTV per £1 of AI-model spend, supporting integration. Now live across 10 markets, with AI-assisted workflows speeding up campaign pages and assets.",
-    alt: "Fruugo’s Netherlands homepage with Huugo search, product scenes and contextual shopping entry points.",
+      "Delivered Huugo across 10 marketplaces worldwide, alongside a refreshed homepage experience for wider international markets.",
+    alt: "November launch view of Fruugo’s Netherlands homepage with Huugo search, product scenes and contextual shopping entry points.",
   },
   overview: {
     rationaleLabel: "Problem",
@@ -36,19 +37,19 @@ export const huugoProject: Project = {
     evaluation:
       "Led UX and substantial frontend delivery from standalone validation to marketplace integration, including a non-AI fallback and repeatable, country-specific campaign workflows.",
     outcome:
-      "The standalone email campaign recorded 481 engaged conversations and £18.38 GTV per £1 of AI-model spend, supporting the decision to integrate. Following the Netherlands launch, the Black Friday marketplace experience went live across 10 markets, with reusable AI-assisted workflows producing the campaign assets and pages, and further post-Black Friday pages to follow.",
+      "Huugo is live across 10 marketplaces worldwide, alongside a refreshed non-Huugo homepage for wider international markets. I took the experience from a standalone proof of concept into marketplace integration, with reusable workflows for localised campaign pages and assets.",
     period:
-      "2026 · standalone launch in October, marketplace integration in November",
+      "2026 · standalone launch in October, marketplace integration in November and wider homepage rollout in December",
     launchDate: "2026-10-08",
     launchLabel:
-      "Standalone: 8 October · marketplace: 17 November · Black Friday rollout: 19 November 2026",
+      "Standalone: 8 October · marketplace: 17 November · Black Friday: 19 November · default homepage update: 1 December 2026",
   },
   mobile: {
     fallbackSrc: mobileFallback,
     label: "Marketplace on mobile",
     alt: "Mobile Netherlands homepage showing Huugo, the shopping prompt and a route to browse categories.",
     caption:
-      "The mobile homepage introduces Huugo while keeping conventional browsing available.",
+      "The November launch view introduces Huugo while keeping conventional browsing available. Current entry-point behaviour is described below.",
   },
   socialPreview: {
     path: "/images/social/huugo-from-fruugo.png",
@@ -61,9 +62,9 @@ export const huugoProject: Project = {
     cardBackground,
     ...huugoImage(
       "marketplace-home",
-      "Huugo in the marketplace",
+      "Huugo in the marketplace · November launch",
       "Netherlands marketplace homepage with Huugo search, four interactive product scenes and themed character entry points.",
-      "The Netherlands marketplace viewed in English, with conversational shopping alongside familiar routes to browse products.",
+      "The Netherlands marketplace at the November launch, viewed in English. This shows the earlier contextual entry points; the current default homepage behaviour is described below.",
     ),
   },
   video: {
@@ -98,9 +99,8 @@ export const huugoProject: Project = {
       id: "delivery",
       title: "Prove the shopping journey before integrating",
       paragraphs: [
-        "Reviewing familiar conversational patterns and combining editable prompts with structured product cards, suggested actions, comparison and basket controls. Internal testing gathered staff responses and informed clearer delivery charges and engineering fixes to conversation and discount continuity.",
-        "The standalone launched on 8 October 2026 through an email activation campaign. Early reporting recorded 1,302 opened conversations, 481 engaged conversations and £1,011 in GTV against £55 of AI-model usage costs. Shoppers were interacting and purchasing through the flow, supporting the decision to progress into the marketplace.",
-        "The £18.38 GTV per £1 of model spend describes transaction value against one operating cost. It does not establish profitability or incremental sales. These standalone results remain separate from the later marketplace reporting.",
+        "I reviewed familiar conversational patterns and combined editable prompts with structured product cards, suggested actions, comparison and basket controls. Feedback from testing helped refine the shopping journey before marketplace integration.",
+        "The standalone experience launched through an email campaign, providing a focused setting to evaluate the journey before extending it into Fruugo’s marketplace.",
       ],
       image: huugoImage(
         "chat",
@@ -108,14 +108,13 @@ export const huugoProject: Project = {
         "Original standalone Huugo conversation with structured product cards and shopping controls.",
         "The standalone experience provided a route to test engagement and purchasing before marketplace integration.",
       ),
-      sourceIds: ["standalone-results"],
     },
     {
       id: "design",
       title: "Two experiences, one coherent homepage",
       paragraphs: [
-        "I designed a refreshed homepage that works both with and without Huugo. The non-AI version launched first in the Netherlands, followed by the integrated assistant on 17 November. Keeping the layout and browsing routes coherent means the marketplace can retain its refreshed experience if the business disables AI because of availability or model-usage costs.",
-        "The integrated version offers several ways to begin: the hero input, contextual product hotspots, mission links, a floating Ask Huugo button and supporting calls to action. The conversation opens in a side sheet, keeping shoppers within the marketplace.",
+        "I designed a refreshed homepage that works both with and without Huugo. The non-AI version launched first in the Netherlands, followed by the integrated assistant on 17 November. Keeping the layout and browsing routes coherent means shoppers can continue to use the refreshed homepage when the assistant is unavailable.",
+        "The November launch explored several conversational entry points, including the hero input, product hotspots, mission links and a floating Ask Huugo button. The default homepage update on 1 December retains the hero input and floating button as the routes into Huugo, while other homepage links lead to relevant category pages. Conversations open in a side sheet, keeping shoppers within the marketplace.",
         "Conventional search and category browsing remain available for shoppers who prefer them. On mobile, the interface adapts to a narrower viewport while retaining these choices.",
       ],
       blocks: [
@@ -142,14 +141,14 @@ export const huugoProject: Project = {
           id: "contextual-entry",
           title: "Make the starting point relevant",
           paragraphs: [
-            "Product scenes connect recognisable needs with an editable conversation. Country-specific research informs which products appear, while hotspots offer a direct route to ask Huugo about items in the scene.",
+            "For the November launch, I used country-specific product research to connect recognisable needs with shopping scenes and contextual conversations. The current default homepage retains the product-led content while directing those links to relevant category pages; the hero input and floating button provide access to Huugo.",
           ],
           images: [
             huugoImage(
               "marketplace-scenes",
               "Contextual shopping scenes",
               "Four scenes covering personal care, wellbeing, car parts and home entertainment, each with product hotspots and related shopping links.",
-              "Scenes provide contextual entry points alongside the open-ended search prompt.",
+              "November launch scenes show the earlier contextual conversation routes. In the current default homepage, these links lead to relevant category pages.",
             ),
           ],
         },
@@ -161,7 +160,7 @@ export const huugoProject: Project = {
       paragraphs: [
         "I created reusable agents and ChatGPT skills that turn country-specific product research into homepage scenes and Huugo variants. Product insights inform the brief; photorealistic scenes and character accessories are generated within minutes, then reviewed for relevance and consistency.",
         "Huugo’s recognisable blue silhouette and eyes stay consistent while removable accessories connect the character to products and occasions. Essential meaning stays in localisable interface text rather than relying on the illustration.",
-        "I extended the asset-generation skill to support RTB House advertising: 13 languages and 12 sizes produce 156 variants per campaign. In my workflow, generating a campaign set takes approximately ten minutes; this is an observed production time, with human review remaining part of release preparation.",
+        "I extended the asset-generation skill to support display advertising: 13 languages and 12 sizes produce 156 variants per campaign. In my workflow, generating a campaign set takes approximately ten minutes; this is an observed production time, with human review remaining part of release preparation.",
         "Together with reusable campaign styling, these workflows let me prepare new market and seasonal variants quickly without rebuilding the experience for each campaign.",
       ],
       blocks: [
@@ -187,8 +186,8 @@ export const huugoProject: Project = {
       title: "Applying the workflow: Black Friday",
       paragraphs: [
         "Black Friday brought the shared experience into a live seasonal campaign across 10 markets. Applying the reusable campaign workflow to adapt the styling, product scenes and Huugo artwork while retaining the same shopping interactions and conventional browsing routes.",
-        "The homepage pairs a dark campaign hero and turquoise accents with a Black Friday Huugo variant, gift packaging and sale tags. The prompt invites shoppers to find Black Friday deals, while contextual scenes offer starting points for gifting, technology and home purchases. Hotspots connect products in those scenes to Huugo predetermined conversations speeding up the shopping experience perception.",
-        "This demonstrates how the workflow supports a coordinated campaign without redesigning the underlying experience for every event. The advertising workflow extends that campaign across languages and placements. Campaign-specific engagement, sales and model costs are the next measures to review; the earlier Netherlands findings describe the initial launch rather than Black Friday performance.",
+        "The Black Friday homepage paired a dark campaign hero and turquoise accents with a seasonal Huugo variant, gift packaging and sale tags. The prompt invited shoppers to find Black Friday deals, while contextual scenes offered starting points for gifting, technology and home purchases. In that campaign version, hotspots opened predefined Huugo conversations about products in the scenes.",
+        "This demonstrates how the workflow supports a coordinated campaign without redesigning the underlying experience for every event. The advertising workflow extends that campaign across languages and placements. The delivered campaign shows how the same design system and asset workflow can support seasonal shopping across desktop and mobile.",
       ],
       blocks: [
         {
@@ -213,7 +212,7 @@ export const huugoProject: Project = {
               "black-friday-mobile",
               "Black Friday on mobile",
               "Mobile UK Black Friday homepage showing seasonal Huugo artwork, the shopping prompt and routes to browse categories.",
-              "The campaign carries into mobile with conversational shopping and conventional browsing available.",
+              "The November Black Friday campaign on mobile, with its original conversational entry points and conventional browsing routes.",
             ),
           ],
         },
@@ -236,78 +235,55 @@ export const huugoProject: Project = {
       id: "validation",
       title: "Staged deployment and early findings",
       paragraphs: [
-        "The refreshed non-AI homepage was reviewed over 13–16 November against equivalent days one and two weeks earlier. Netherlands engagement reached 20.9%, up 2.0–2.1 percentage points. Belgium provided directional context, with a smaller sample and a different traffic mix.",
-        "For the integrated Huugo homepage, the initial 17–18 November read recorded 23.9% engagement, up 2.6–3.6 percentage points against the corresponding historical periods. These sequential deployment windows are not a randomised A/B test, so their difference cannot isolate Huugo’s incremental effect.",
-        "Lower deep scrolling needs further investigation. It could reflect shoppers finding content earlier, a change in page length or reduced exploration. I am reviewing downstream actions and recordings rather than treating it as evidence of improvement by itself.",
+        "I introduced the refreshed homepage in stages, beginning with the Netherlands before extending the integrated assistant to 10 marketplaces worldwide. On 1 December, the default homepage was updated in those same markets, retaining Huugo through the hero input and floating button. The refreshed non-Huugo homepage was also rolled out to wider international markets.",
+        "The delivered result is a live AI shopping experience across multiple markets, supported by reusable campaign styling and asset workflows. The rollout demonstrates delivery at an international scale; it does not, by itself, establish an improvement in conversion or sales.",
       ],
       evidence: [
         {
-          value: "230",
-          label: "Sessions opening Huugo",
+          value: "10",
+          label: "Live marketplaces worldwide",
           detail:
-            "Netherlands homepage, 17–18 November: 8.5% of 2,716 engaged homepage sessions, or 2.0% of 11,376 homepage landings.",
-          sourceId: "nl-integration",
+            "Huugo is integrated across Australia, Switzerland, Germany, Denmark, Finland, the United Kingdom, Norway, New Zealand, Sweden and the Netherlands.",
         },
         {
-          value: "23.9%",
-          label: "Homepage engagement rate",
+          value: "Desktop + mobile",
+          label: "Shared shopping experience",
           detail:
-            "Netherlands, initial integrated reporting window. Up 2.6–3.6 percentage points against the equivalent historical windows, not a causal comparison with the refreshed fallback.",
-          sourceId: "nl-integration",
+            "Conversational product discovery sits alongside conventional search and category browsing, with campaign styling adapted across screen sizes.",
         },
       ],
       blocks: [
         {
           id: "entry-point-analysis",
-          title: "Understand which routes shoppers use",
+          title: "Evaluate the complete shopping journey",
           paragraphs: [
-            "A separate all-marketplace GA4 export for 17–19 November recorded 391 Huugo side-sheet opening events: 246 from homepage input, 110 across 25 recorded mission labels, 31 from the Ask button and four from the homepage CTA. It also recorded 27 product-card ‘Tell me more’ clicks.",
-            "These are event counts, not unique sessions. The rollup covers a different scope and window from the Netherlands report. Mission labels show contextual routes being used, but do not distinguish scene hotspots from other mission links. I am checking that coverage before judging individual controls.",
+            "Evaluation needs to consider how shoppers start a conversation, understand recommendations and continue towards a product or purchase. Entry-point engagement alone cannot establish whether the wider experience meets their needs.",
+            "The next step is to combine behavioural evaluation with direct feedback, checking recommendation usefulness, clarity and recovery across conversational and conventional browsing routes.",
           ],
         },
       ],
-      sourceIds: ["nl-fallback", "nl-integration", "ga4-entry-points"],
+      sourceIds: ["nl-integration"],
     },
     {
       id: "learning",
       title: "Learning and next steps",
       paragraphs: [
-        "The standalone phase provided evidence to justify the next investment. Marketplace integration then brought the assistant into an existing shopping journey, with a fallback that keeps the refreshed homepage useful when AI is unavailable.",
-        "Following the initial Netherlands launch, the Black Friday variant was deployed on 19 November 2026 across Australia, Switzerland, Germany, Denmark, Finland, the United Kingdom, Norway, New Zealand, Sweden and the Netherlands. This brings marketplace integration to 10 markets in total. The staged approach allows Product, Design and Engineering to review behaviour and operational performance before further expansion.",
-        "My next focus is entry-point tracking, recommendation usefulness, Hotjar recordings and commercial performance alongside model costs.",
+        "The standalone phase provided a focused starting point for developing and reviewing the shopping journey. Marketplace integration then brought the assistant into an existing shopping journey, with a fallback that keeps the refreshed homepage useful when AI is unavailable.",
+        "Following the initial Netherlands launch, the Black Friday variant reached 10 marketplaces in November. The December default homepage update retained Huugo in those markets and extended the refreshed non-Huugo experience more widely. This separates the reach of the shared homepage design from the availability of the assistant itself.",
+        "My next focus is understanding whether shoppers can find useful recommendations, compare options and move confidently between the assistant and conventional browsing.",
       ],
     },
   ],
   sourcesIntro:
-    "Results are summarised from internal launch reporting and GA4 analysis. Reporting windows, scope and attribution limits are stated alongside the findings; internal dashboards and exports are not reproduced.",
+    "The live marketplace provides a public example of the delivered shopping experience. The delivery narrative describes my contribution, from the standalone proof of concept to the international rollout.",
   sources: [
     {
-      id: "standalone-results",
-      publisher: "Fruugo",
-      title: "Standalone launch and email campaign reporting",
-      date: "October 2026",
-      note: "Initial conversation, GTV and model-cost reporting for the standalone experience. Separate from November marketplace results; transaction value is not profit or incremental sales.",
-    },
-    {
-      id: "nl-fallback",
-      publisher: "Fruugo · GA4 analysis",
-      title: "Refreshed non-Huugo Netherlands homepage",
-      date: "17 November 2026",
-      note: "13–16 November versus the same weekdays one and two weeks earlier. Belgium is a directional comparator with a smaller base and different traffic mix.",
-    },
-    {
       id: "nl-integration",
-      publisher: "Fruugo · GA4 analysis",
-      title: "Netherlands Huugo homepage and entry journeys",
-      date: "19 November 2026",
-      note: "Initial 17–18 November reporting window. Small comparator sample, sequential rollout and checkout-domain session resets limit causal and commercial attribution.",
-    },
-    {
-      id: "ga4-entry-points",
-      publisher: "Fruugo · GA4",
-      title: "All-marketplace Huugo events export",
-      date: "17–19 November 2026",
-      note: "Sessions with Huugo segment, all-marketplace rollup. 418 events across 236 reported total users: 391 side-sheet opening events and 27 Tell me more clicks.",
+      publisher: "Fruugo",
+      title: "Explore the live Huugo marketplace experience",
+      url: "https://www.fruugo.co.uk/?language=en",
+      date: "Live marketplace",
+      note: "Public UK marketplace showing the integrated assistant alongside conventional shopping routes. Campaign styling may change over time.",
     },
   ],
 };
