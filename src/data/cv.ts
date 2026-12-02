@@ -1,4 +1,4 @@
-import { introduction, approachSections } from "./portfolio";
+import { approachSections } from "./portfolio";
 import { featuredPeerReviews } from "./peerReviews";
 
 const beckyRecommendation = featuredPeerReviews().find(
@@ -8,9 +8,10 @@ if (!beckyRecommendation?.fullQuote?.length)
   throw new Error("CV requires Becky's full LinkedIn recommendation");
 
 // One content model serves the public CV and its printed PDF.
-// The profile, technical tools and recommendation reuse portfolio content.
+// The CV profile and AI emphasis are tailored here; other tools and the recommendation reuse portfolio content.
 export const cv = {
-  summary: introduction.paragraphs[0],
+  summary:
+    "Lead Product Designer with 13+ years across global e-commerce, B2B SaaS and internal enterprise systems. Led UX and substantial frontend delivery for Huugo, Fruugo’s AI shopping assistant, now live across 10 marketplaces worldwide. Combine user-centred design, AI-assisted prototyping and hands-on implementation with design-system ownership, accessibility and mentoring. Connect conversational AI with familiar search and browsing, keeping user choice and human review central to the experience and delivery workflow.",
   location: "West Yorkshire",
   education: {
     institution: "University of Derby",
@@ -31,11 +32,12 @@ export const cv = {
       title: "Design & accessibility",
       items: [
         "Product and interaction design",
+        "Conversational AI design",
         "Accessibility specialist",
         "Localisation",
         "Design system ownership and governance",
         "Responsive design",
-        "Interactive prototyping",
+        "AI-assisted prototyping",
       ],
     },
     {
@@ -50,17 +52,40 @@ export const cv = {
       ],
     },
   ],
-  tools:
+  tools: (
     approachSections.find((section) => section.id === "technical-skills")
-      ?.skillGroups ?? [],
+      ?.skillGroups ?? []
+  ).map((group) =>
+    group.title === "AI-assisted workflows"
+      ? {
+          ...group,
+          items: [
+            "Claude Code",
+            "ChatGPT",
+            "Gemini",
+            "Custom agents and skills",
+            "Figma MCP",
+          ],
+        }
+      : group,
+  ),
   experience: [
     {
       organisation: "Fruugo",
       dates: "January 2022 to present",
       role: "Lead UI UX Designer",
       summary:
-        "Lead e-commerce UX and UI across a global consumer marketplace, B2B Merchant Portal and merchant onboarding, combining hands-on delivery with shared design direction.",
+        "Lead UX and UI across Fruugo’s global marketplace, AI shopping assistant, B2B Merchant Portal and onboarding, combining product direction with hands-on design and delivery.",
       achievementGroups: [
+        {
+          title: "AI product design & leadership",
+          items: [
+            "Led UX and substantial frontend delivery for Huugo, Fruugo’s AI shopping assistant, from standalone proof of concept to integration across 10 marketplaces worldwide.",
+            "Designed editable prompts, product recommendations, comparison and basket interactions, connecting conversational AI with conventional search and category browsing across desktop and mobile.",
+            "Created custom AI agents and skills for prototyping and campaign assets, with human review, brand consistency and third-party IP guardrails built into the workflow.",
+            "Set design direction, mentor colleagues and lead recruitment and onboarding. Introduced embedded designers and shared reviews to maintain consistency across product teams.",
+          ],
+        },
         {
           title: "Research & commercial impact",
           items: [
@@ -74,14 +99,6 @@ export const cv = {
           items: [
             "Owned the company-wide WCAG Level AA audit as primary contact, coordinating improvements across Design, Engineering, and Legal to ensure European Accessibility Act (EAA) readiness.",
             "Created and maintain Fruugo’s shared design system, aligning Figma components, interaction patterns and documentation with React components in Storybook. Integrated Claude Code and Model Context Protocol (MCP) for bidirectional updates, retaining human design review and existing commit and code-review processes before production.",
-          ],
-        },
-        {
-          title: "Leadership & product delivery",
-          items: [
-            "Set design direction, mentor colleagues and lead recruitment and onboarding. Introduced embedded designers into product teams, with shared reviews and weekly collaboration to maintain consistency.",
-            "Led Huugo’s UX from standalone proof of concept to marketplace integration, starting in the Netherlands, with substantial frontend delivery and reusable AI campaign workflows.",
-            "Developed repeatable AI-assisted workflows for prototypes, campaign assets and product videos, reducing repetitive production work while maintaining shared design standards.",
           ],
         },
       ],
