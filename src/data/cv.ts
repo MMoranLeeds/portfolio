@@ -7,11 +7,23 @@ const beckyRecommendation = featuredPeerReviews().find(
 if (!beckyRecommendation?.fullQuote?.length)
   throw new Error("CV requires Becky's full LinkedIn recommendation");
 
+// Curated verbatim excerpts, with an ellipsis marking the omitted source text.
+const beckyCvExcerpts = [
+  "He has a remarkable ability to balance business goals with real user needs, always backing up his design decisions with research and data rather than assumptions.",
+  "Matt also has an impressive depth of technical knowledge, which allows him to collaborate seamlessly with engineers and make well-informed design decisions.",
+];
+for (const excerpt of beckyCvExcerpts) {
+  if (!beckyRecommendation.fullQuote.join(" ").includes(excerpt))
+    throw new Error(
+      "CV recommendation excerpts must match Becky's original wording",
+    );
+}
+
 // One content model serves the public CV and its printed PDF.
 // The CV profile and AI emphasis are tailored here; other tools and the recommendation reuse portfolio content.
 export const cv = {
   summary:
-    "Lead Product Designer with 13+ years across global e-commerce, B2B SaaS and internal enterprise systems. Led UX and substantial frontend delivery for Huugo, Fruugo’s AI shopping assistant, now live across 10 marketplaces worldwide. Combine user-centred design, AI-assisted prototyping and hands-on implementation with design-system ownership, accessibility and mentoring. Connect conversational AI with familiar search and browsing, keeping user choice and human review central to the experience and delivery workflow.",
+    "Lead Product Designer with 13+ years across global e-commerce, B2B SaaS and internal enterprise systems. Combine user-centred product design, accessibility and design-system ownership with hands-on frontend delivery. Set design direction, mentor colleagues and work across product teams, using research and AI-assisted prototyping to shape and deliver coherent experiences.",
   location: "West Yorkshire",
   education: {
     institution: "University of Derby",
@@ -80,25 +92,26 @@ export const cv = {
         {
           title: "AI product design & leadership",
           items: [
-            "Led UX and substantial frontend delivery for Huugo, Fruugo’s AI shopping assistant, from standalone proof of concept to integration across 10 marketplaces worldwide.",
-            "Designed editable prompts, product recommendations, comparison and basket interactions, connecting conversational AI with conventional search and category browsing across desktop and mobile.",
-            "Created custom AI agents and skills for prototyping and campaign assets, with human review, brand consistency and third-party IP guardrails built into the workflow.",
+            "Led Huugo, Fruugo’s AI shopping assistant, from standalone proof of concept to integration across 10 marketplaces, owning UX and substantial frontend delivery.",
+            "Designed editable prompts, product recommendations, comparison and basket interactions across desktop and mobile, keeping conventional browsing available alongside the assistant.",
+            "Created reusable AI agents and skills for prototyping and campaign assets, incorporating human review, brand guidance and third-party IP guardrails.",
             "Set design direction, mentor colleagues and lead recruitment and onboarding. Introduced embedded designers and shared reviews to maintain consistency across product teams.",
           ],
         },
         {
           title: "Research & commercial impact",
           items: [
-            "Led the cookie consent redesign with Legal, introducing clearer wording, visible choices and staged production evaluation before worldwide rollout.",
-            "Redesigned B2B merchant onboarding with Sales and Technical Integration, clarifying financial guidance, grouping document uploads and moving technical questions to the stage where teams needed them.",
+            "Led the worldwide cookie consent redesign with Legal, making accept, customise and reject choices explicit and evaluating the changes through staged production rollout.",
+            "Redesigned merchant onboarding with Sales and Technical Integration, grouping document uploads, clarifying financial guidance and moving technical questions to the relevant stage.",
             "Led a contextual multilingual audit and typography and language-control improvements across shopper and merchant products. Used Opportunity Solution Trees to connect research findings with opportunities and compare solutions with colleagues.",
           ],
         },
         {
           title: "Accessibility & shared systems",
           items: [
-            "Owned the company-wide WCAG Level AA audit as primary contact, coordinating improvements across Design, Engineering, and Legal to ensure European Accessibility Act (EAA) readiness.",
-            "Created and maintain Fruugo’s shared design system, aligning Figma components, interaction patterns and documentation with React components in Storybook. Integrated Claude Code and Model Context Protocol (MCP) for bidirectional updates, retaining human design review and existing commit and code-review processes before production.",
+            "Owned Fruugo’s company-wide WCAG Level AA audit, coordinating Design, Engineering and Legal to prioritise accessibility improvements and support European Accessibility Act (EAA) readiness.",
+            "Created and maintain Fruugo’s shared design system, aligning Figma components, interaction patterns and documentation with React components in Storybook.",
+            "Connected Figma and the component library through Claude Code and Model Context Protocol (MCP), demonstrating reviewed updates in both directions while retaining existing engineering approval processes.",
           ],
         },
       ],
@@ -146,8 +159,8 @@ export const cv = {
   recommendations: [
     {
       ...beckyRecommendation,
-      quoteParagraphs: beckyRecommendation.fullQuote,
-      context: beckyRecommendation.fullQuoteContext,
+      quoteParagraphs: [beckyCvExcerpts.join(" … ")],
+      context: `${beckyRecommendation.fullQuoteContext} · Excerpt`,
     },
   ],
 };

@@ -54,6 +54,20 @@ withDefaults(
             review.context
           }}</span>
         </figcaption>
+        <details
+          v-if="review.fullQuote?.length"
+          class="review-continuation review-full-recommendation"
+        >
+          <summary>Read full recommendation</summary>
+          <blockquote>
+            <p v-for="paragraph in review.fullQuote" :key="paragraph">
+              {{ paragraph }}
+            </p>
+          </blockquote>
+          <p v-if="review.fullQuoteContext" class="review-context">
+            {{ review.fullQuoteContext }}
+          </p>
+        </details>
         <div v-if="review.additionalQuote" class="review-continuation">
           <p class="review-theme">Mentoring and development</p>
           <blockquote>

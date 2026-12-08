@@ -63,10 +63,23 @@ test("recent peer reviews appear on the homepage without invented project associ
   await expect(page.locator("#testimonials a")).toHaveCount(0);
   await expect(page.locator(".sidebar-tools .theme-trigger")).toHaveCount(0);
   await expect(page.locator("#testimonials")).toContainText("Huw Evans");
-  await expect(page.locator("#testimonials details")).toHaveCount(0);
-  await expect(page.locator(".review-continuation")).toContainText(
-    "Matt is a dedicated mentor",
-  );
+  const fullRecommendation = page.locator("#testimonials details");
+  await expect(fullRecommendation).toHaveCount(1);
+  await fullRecommendation
+    .getByText("Read full recommendation", { exact: true })
+    .click();
+  await expect(
+    fullRecommendation.getByText(
+      "I've had the privilege of working with Matt",
+      { exact: false },
+    ),
+  ).toBeVisible();
+  await fullRecommendation
+    .getByText("Read full recommendation", { exact: true })
+    .click();
+  await expect(
+    page.locator(".review-continuation:not(.review-full-recommendation)"),
+  ).toContainText("Matt is a dedicated mentor");
   await expect(
     page.getByText("Peer feedback, 2026", { exact: true }),
   ).toHaveCount(3);

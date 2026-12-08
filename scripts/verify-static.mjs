@@ -144,10 +144,19 @@ assert(cvHtml.includes("networx Recruitment"));
 assert(cvHtml.includes("Becky Lovell"));
 assert(cvHtml.includes("LinkedIn recommendation, 22 July 2026"));
 assert(
-  cvHtml.includes(
+  cvHtml.includes("He has a remarkable ability to balance business goals"),
+);
+assert(
+  cvHtml.includes("Matt also has an impressive depth of technical knowledge"),
+);
+assert(cvHtml.includes("· Excerpt"));
+assert(
+  !cvHtml.includes(
     "Beyond being an exceptional designer, Matt has been an incredible mentor.",
   ),
 );
+assert(cvHtml.includes("owning UX and substantial frontend delivery"));
+assert(cvHtml.includes("support European Accessibility Act (EAA) readiness"));
 assert.equal(
   [...cvHtml.matchAll(/<figure class="cv-recommendation"/g)].length,
   1,
@@ -170,6 +179,12 @@ assert(!homepage.includes("https://www.linkedin.com/in/becky-lovell/"));
 for (const name of ["Becky Lovell", "Kieran Lynch", "Ryan Duncan", "Huw Evans"])
   assert(homepage.includes(name));
 assert(homepage.includes("LinkedIn recommendation, July 2026"));
+assert(homepage.includes("Read full recommendation"));
+assert(
+  homepage.includes(
+    "Beyond being an exceptional designer, Matt has been an incredible mentor.",
+  ),
+);
 assert(!homepage.includes("More feedback on mentoring"));
 assert(homepage.includes("Matt is a dedicated mentor"));
 assert(homepage.includes("Performance review, 2026"));
