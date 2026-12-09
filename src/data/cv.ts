@@ -84,7 +84,7 @@ export const cv = {
     {
       organisation: "Fruugo",
       dates: "January 2022 to present",
-      role: "Lead Product Designer (UX)",
+      role: "Lead Product Designer (UX), official title Lead UI UX Designer",
       summary:
         "Lead UX and UI across Fruugo’s global marketplace, AI shopping assistant, B2B Merchant Portal and onboarding, combining product direction with hands-on design and delivery.",
       achievementGroups: [
@@ -98,10 +98,10 @@ export const cv = {
           ],
         },
         {
-          title: "Research & commercial impact",
+          title: "Research & product impact",
           items: [
             "Led the cookie consent redesign with Legal, making accept, customise and reject choices explicit. A staged production comparison supported worldwide rollout.",
-            "Redesigned live B2B merchant onboarding using competitor research, grouping document uploads, clarifying financial guidance and deferring technical questions until the integration stage.",
+            "Redesigned B2B merchant onboarding, now live, using competitor research, grouping document uploads, clarifying financial guidance and deferring technical questions until the integration stage.",
             "Led a contextual multilingual audit and typography and language-control improvements across shopper and merchant products. Used Opportunity Solution Trees to connect research findings with opportunities and compare solutions with colleagues.",
           ],
         },

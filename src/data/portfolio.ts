@@ -95,7 +95,7 @@ export const approachSections: readonly PortfolioSection[] = [
       "atomic design",
     ],
     paragraphs: [
-      "I have developed six designers across networx, Incommunities and Fruugo, supporting through coaching on UX best practice, accessibility and design systems, design reviews and pairing on live work. At Fruugo, I supported a colleague’s progression to Lead UX Designer.",
+      "I have developed six designers across networx, Incommunities and Fruugo, supporting them through coaching on UX best practice, accessibility and design systems, design reviews and pairing on live work. At Fruugo, I supported a colleague’s progression to Lead UX Designer.",
       "I set design direction across Fruugo’s B2B merchant software and consumer marketplace, working with Product and Engineering to keep customer journeys and shared patterns coherent.",
       `I worked with Product to introduce embedded designers into the Shop, Retailer and Onboarding teams. This gave each product team a named design contact involved in its day-to-day work. We meet weekly to share findings, support one another and maintain consistency across products.`,
       `I have led end-to-end recruitment and onboarding for designers across Fruugo, Incommunities and networx. At Fruugo, this included maternity cover and a permanent position. I defined roles, worked with HR and recruitment on shortlisting, and interviewed candidates alongside my delivery work. I then handled onboarding, including software access, product context and a clear route to support.`,
@@ -212,7 +212,7 @@ export const successMeasurement = {
   title: "How I measure success",
   paragraphs: [
     "I match evaluation to the question: staged production comparisons for released changes, GA4 journey and drop-off analysis, Hotjar recordings, and Maze task testing for prototypes. I use post-release reviews and feedback to understand whether a change addresses the original problem.",
-    "I distinguish delivery evidence, such as a live rollout or a reviewed accessibility fix, from evidence of improved user behaviour. Sequential comparisons and small samples need qualification, and a release alone does not establish a conversion improvement.",
+    "I distinguish delivery evidence, such as a live rollout or a reviewed accessibility fix, from evidence of improved user behaviour.",
     "Some results are commercially confidential. I can explain the evaluation approach, my decisions and what the evidence can and cannot establish without sharing restricted figures.",
   ],
 } as const;
