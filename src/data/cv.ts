@@ -1,4 +1,4 @@
-import { approachSections } from "./portfolio";
+import { approachSections, designerPositioning } from "./portfolio";
 import { featuredPeerReviews } from "./peerReviews";
 
 const beckyRecommendation = featuredPeerReviews().find(
@@ -22,8 +22,7 @@ for (const excerpt of beckyCvExcerpts) {
 // One content model serves the public CV and its printed PDF.
 // The CV profile and AI emphasis are tailored here; other tools and the recommendation reuse portfolio content.
 export const cv = {
-  summary:
-    "Lead Product Designer with 13+ years across global e-commerce, B2B SaaS and internal enterprise systems. Combine user-centred product design, accessibility and design-system ownership with hands-on frontend delivery. Set design direction, mentor colleagues and work across product teams, using research and AI-assisted prototyping to shape and deliver coherent experiences.",
+  summary: designerPositioning.summary,
   location: "West Yorkshire",
   education: {
     institution: "University of Derby",
@@ -85,7 +84,7 @@ export const cv = {
     {
       organisation: "Fruugo",
       dates: "January 2022 to present",
-      role: "Lead UI UX Designer",
+      role: "Lead Product Designer (UX)",
       summary:
         "Lead UX and UI across Fruugo’s global marketplace, AI shopping assistant, B2B Merchant Portal and onboarding, combining product direction with hands-on design and delivery.",
       achievementGroups: [
@@ -94,15 +93,15 @@ export const cv = {
           items: [
             "Led Huugo, Fruugo’s AI shopping assistant, from standalone proof of concept to integration across 10 marketplaces, owning UX and substantial frontend delivery.",
             "Designed editable prompts, product recommendations, comparison and basket interactions across desktop and mobile, keeping conventional browsing available alongside the assistant.",
-            "Created reusable AI agents and skills for prototyping and campaign assets, incorporating human review, brand guidance and third-party IP guardrails.",
-            "Set design direction, mentor colleagues and lead recruitment and onboarding. Introduced embedded designers and shared reviews to maintain consistency across product teams.",
+            "Created reusable AI agents and skills for localised campaign assets, reducing repetitive production work for Design and Marketing while retaining human review, brand guidance and third-party IP guardrails.",
+            "Developed three designers at Fruugo through coaching, design reviews and pairing. Supported a colleague’s progression to Lead UX Designer; lead recruitment and onboarding and introduced embedded designers into product teams.",
           ],
         },
         {
           title: "Research & commercial impact",
           items: [
-            "Led the worldwide cookie consent redesign with Legal, making accept, customise and reject choices explicit and evaluating the changes through staged production rollout.",
-            "Redesigned merchant onboarding with Sales and Technical Integration, grouping document uploads, clarifying financial guidance and moving technical questions to the relevant stage.",
+            "Led the cookie consent redesign with Legal, making accept, customise and reject choices explicit. A staged production comparison supported worldwide rollout.",
+            "Redesigned live B2B merchant onboarding using competitor research, grouping document uploads, clarifying financial guidance and deferring technical questions until the integration stage.",
             "Led a contextual multilingual audit and typography and language-control improvements across shopper and merchant products. Used Opportunity Solution Trees to connect research findings with opportunities and compare solutions with colleagues.",
           ],
         },
@@ -111,7 +110,7 @@ export const cv = {
           items: [
             "Owned Fruugo’s company-wide WCAG Level AA audit, coordinating Design, Engineering and Legal to prioritise accessibility improvements and support European Accessibility Act (EAA) readiness.",
             "Created and maintain Fruugo’s shared design system, aligning Figma components, interaction patterns and documentation with React components in Storybook.",
-            "Connected Figma and the component library through Claude Code and Model Context Protocol (MCP), demonstrating reviewed updates in both directions while retaining existing engineering approval processes.",
+            "Connected Figma and React components through Claude Code and Model Context Protocol (MCP) for reviewed updates in both directions.",
           ],
         },
       ],
@@ -125,7 +124,7 @@ export const cv = {
       achievements: [
         "Led UX/UI design and frontend development, replacing inconsistent Bootstrap themes with a shared design system while preserving familiar workflows.",
         "Made applications usable on desktop, tablet and mobile, enabling staff to complete tasks away from the office.",
-        "Recruited and onboarded designers, sharing design direction and supporting their work.",
+        "Recruited, onboarded and developed a designer, coaching them on UX best practice and the shared design system.",
       ],
     },
     {
@@ -138,7 +137,7 @@ export const cv = {
         "Designed campaign management, application handling, configurable branding and video interviews for the employer-facing ATS.",
         "Designed and built accessible candidate journeys across vacancy search, branded applications, document uploads, onboarding and HR portal integration.",
         "Used Sass variables, mixins and reusable frontend patterns to maintain consistent interfaces across recruitment products and client branding.",
-        "Worked directly with clients, recruited two designers and supported junior colleagues.",
+        "Worked directly with clients; recruited and developed two designers through coaching on best practice and support for their progression.",
       ],
     },
   ],

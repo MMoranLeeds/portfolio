@@ -157,6 +157,10 @@ assert(
 );
 assert(cvHtml.includes("owning UX and substantial frontend delivery"));
 assert(cvHtml.includes("support European Accessibility Act (EAA) readiness"));
+assert(cvHtml.includes("Developed three designers at Fruugo"));
+assert(homepage.includes("developed six designers"));
+assert(homepage.includes("How I measure success"));
+assert(cvHtml.includes("3.49:1 to 11.80:1"));
 assert.equal(
   [...cvHtml.matchAll(/<figure class="cv-recommendation"/g)].length,
   1,
@@ -267,7 +271,7 @@ assert(
     "Turning customer insights into clear, accessible products.",
   ),
 );
-assert(homepage.includes("internal checkout testing"));
+assert(homepage.includes("internal prototype testing"));
 assert(sitemap.includes("/work/fruugo-merchant-onboarding"));
 for (const text of [
   "Clearer guidance",
@@ -479,8 +483,8 @@ for (const image of [
   "mobile-after",
 ])
   assert(consent.includes(image), `Consent screenshot missing: ${image}`);
-assert(consent.includes('href="/work/design-system-integration"'));
-assert(localisation.includes('href="/work/accessible-trades"'));
+assert(consent.includes('href="/work/accessible-trades"'));
+assert(localisation.includes('href="/work/fruugo-cookie-consent"'));
 console.log(
   "Cookie-consent study, results context, placeholders and next-study order passed.",
 );
@@ -492,7 +496,7 @@ const integration = await readFile(
 
 assert(homepage.includes('href="/work/design-system-integration"'));
 assert(sitemap.includes("/work/design-system-integration"));
-assert(huugo.includes('href="/work/fruugo-localisation"'));
+assert(huugo.includes('href="/work/design-system-integration"'));
 assert(integration.includes('href="/work/fruugo-merchant-onboarding"'));
 assert(integration.includes("/images/social/design-system-integration.png"));
 assert(integration.includes("Active internal workflow"));
@@ -521,7 +525,7 @@ assert(android.includes("Material 3"));
 assert(android.includes("TalkBack"));
 assert(android.includes("haptic"));
 assert(android.includes('rel="next"'));
-assert(android.includes('href="/work/fruugo-cookie-consent"'));
+assert(android.includes('href="/work/huugo-from-fruugo"'));
 assert(android.includes("/images/social/nextramble-android.png"));
 assert(!android.includes("Mobile screenshot to follow"));
 for (const match of android.matchAll(/href="#(source-[^"]+)"/g)) {

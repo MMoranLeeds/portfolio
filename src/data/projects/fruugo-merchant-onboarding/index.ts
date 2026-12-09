@@ -13,7 +13,7 @@ export const onboardingProject: Project = {
     evaluation:
       "Moved integration questions to a later stage and clarified guidance. Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
     outcome:
-      "Delivered a redesigned merchant application with clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage. Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
+      "Delivered a live merchant application with grouped document uploads, clearer financial guidance and technical questions deferred until integration. Competitor research informed the structure; post-launch review combined merchant feedback, behavioural analytics and complete application journeys.",
     period: "Q4 2025",
   },
   mobile: {
@@ -36,7 +36,7 @@ export const onboardingProject: Project = {
     summary:
       "Simplifying B2B onboarding for merchants and the teams assessing their applications.",
     outcome:
-      "Delivered clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage.",
+      "Live merchant application with grouped document uploads, clearer financial guidance and technical questions deferred until integration, informed by competitor research.",
     alt: "Desktop homepage for Fruugo's merchant application.",
     header: {
       label: "",
@@ -70,7 +70,7 @@ export const onboardingProject: Project = {
       title: "The problem and goal",
       paragraphs: [
         "Fruugo’s B2B onboarding service connects prospective merchants with the teams reviewing, verifying and integrating their businesses. The application asked for information before it was needed, mixing initial assessment with later technical integration requirements and adding effort for merchants.",
-        "The challenge was to reduce effort for business applicants while retaining the information internal teams needed at each stage. I used around 10 minutes as a design target, informed by competitor applications taking approximately 5 to 12 minutes in the review.",
+        "The challenge was to reduce effort for business applicants while retaining the information internal teams needed at each stage. Competitor application reviews informed the design goal and the sequencing of questions.",
       ],
     },
     {

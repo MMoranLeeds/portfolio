@@ -2,7 +2,7 @@
 import CompaniesSection from "@/components/portfolio/CompaniesSection.vue";
 import PeerReviews from "@/components/portfolio/PeerReviews.vue";
 import { featuredPeerReviews } from "@/data/peerReviews";
-import { approachSections } from "@/data/portfolio";
+import { approachSections, successMeasurement } from "@/data/portfolio";
 import ContentSection from "@/components/content/ContentSection.vue";
 import IntroductionSection from "@/components/portfolio/IntroductionSection.vue";
 import SelectedWorkSection from "@/components/portfolio/SelectedWorkSection.vue";
@@ -14,7 +14,17 @@ import SelectedWorkSection from "@/components/portfolio/SelectedWorkSection.vue"
     v-for="section in approachSections"
     :key="section.id"
     :section="section"
-  />
+  >
+    <div
+      v-if="section.id === 'user-research-and-insights'"
+      class="success-measurement"
+    >
+      <h3>{{ successMeasurement.title }}</h3>
+      <p v-for="paragraph in successMeasurement.paragraphs" :key="paragraph">
+        {{ paragraph }}
+      </p>
+    </div>
+  </ContentSection>
   <section
     id="testimonials-and-experience"
     class="content-section testimonials-experience"
@@ -31,6 +41,12 @@ import SelectedWorkSection from "@/components/portfolio/SelectedWorkSection.vue"
 </template>
 
 <style scoped>
+.success-measurement {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
 .testimonials-experience {
   padding-bottom: 0;
 }

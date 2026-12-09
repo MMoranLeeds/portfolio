@@ -20,7 +20,7 @@
   --tooltip-bg: #172d30;
   --tooltip-text: #fff;
   --font: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
-  --sidebar-width: 280px;
+  --sidebar-width: 320px;
   --reading-width: 740px;
 }
 /* The media-query fallback also respects the device theme without JavaScript. */

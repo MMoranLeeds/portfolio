@@ -26,7 +26,7 @@ export const huugoProject: Project = {
     summary:
       "Taking a standalone AI shopping concept into a live marketplace experience, with contextual discovery and a coherent fallback.",
     outcome:
-      "Delivered Huugo across 10 marketplaces worldwide, alongside a refreshed homepage experience for wider international markets.",
+      "Live across 10 marketplaces worldwide, with reusable AI campaign workflows reducing repetitive production work for Design and Marketing.",
     alt: "November launch view of Fruugo’s Netherlands homepage with Huugo search, product scenes and contextual shopping entry points.",
   },
   overview: {

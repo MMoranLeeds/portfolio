@@ -1,20 +1,27 @@
 import { fruugoAudience as audience } from "./fruugoAudience";
 import type { PortfolioSection } from "@/types/portfolio";
 
+// Shared positioning keeps the CV and portfolio opening consistent.
+export const designerPositioning = {
+  tagline:
+    "Lead Product Designer (UX) specialising in AI-ready design systems, accessibility and AI products.",
+  summary: `Lead Product Designer (UX) with 13+ years across global e-commerce, B2B SaaS and internal enterprise systems. I specialise in AI-ready design systems, accessibility and AI products, combining design direction and mentoring with hands-on prototyping in React, Vue and TypeScript. At Fruugo, I design across shopper and merchant products for a marketplace reporting ${audience.visits.headline} website visits in ${audience.visitYear}, spanning ${audience.countries} countries.`,
+} as const;
+
 export const introduction = {
   headline: "Turning customer insights into clear, accessible products.",
   emphasis: [
-    "lead e-commerce design",
-    "accessible experiences for a global audience",
-    "B2B recruitment software and internal enterprise systems",
-    `${audience.visits.headline} website visits in ${audience.visitYear}`,
-    `${audience.countries} countries`,
+    "AI-ready design systems, accessibility and AI products",
+    "React, Vue and TypeScript",
+    "300 million website visits in 2025",
+    "40+ countries",
+    "10 marketplaces",
   ],
   source: audience.source,
   paragraphs: [
-    "I’m a Lead Product Designer with 13+ years of experience across UX, UI and frontend development. At Fruugo, I lead e-commerce design across shopper and merchant products, focusing on accessible experiences for a global audience. I combine hands-on research and delivery with setting design direction and mentoring colleagues, drawing on a background in B2B recruitment software and internal enterprise systems. Recent work includes a worldwide cookie consent redesign with clearer wording and visible choices, a company-wide accessibility audit for the European Accessibility Act and Huugo, an AI shopping assistant now live in 10 markets.",
-    `My work at Fruugo spans the B2B Merchant Portal, merchant onboarding and the consumer marketplace. Fruugo reports ${audience.visits.headline} website visits in ${audience.visitYear} and a marketplace spanning ${audience.countries} countries. Working at this scale means considering different languages, cultures and access needs in shared design decisions.`,
-    "I also take products from idea to launch, including Huugo, Fruugo’s AI shopping assistant, and my independent services Accessible Trades and NextRamble.",
+    designerPositioning.summary,
+    "My work connects customer-facing shopping with B2B merchant tools and onboarding. I led UX and substantial frontend delivery for Huugo, Fruugo’s AI shopping assistant, now live across 10 marketplaces. I also connect Figma and maintained React components through Claude Code and MCP, with reviewed updates between design and implementation.",
+    "Alongside my role, I take independent products from idea to launch, including Accessible Trades and NextRamble. They give me end-to-end responsibility for product direction, design, implementation and ongoing improvement.",
   ],
 } as const;
 
@@ -38,7 +45,7 @@ export const approachSections: readonly PortfolioSection[] = [
       "I combine quantitative and qualitative research to understand where people struggle and which problems need our attention. GA4 helps me investigate journeys and drop-off points, while Hotjar recordings and heatmaps show how people interact with the interface.",
       "I use surveys and interviews with B2B and B2C users to understand the reasons behind that behaviour. Designing an employer-facing applicant tracking system (ATS) alongside candidate application journeys taught me to consider how administrative decisions affect the external experience. I connect user findings with business and operational needs.",
       "I use Opportunity Solution Trees (OSTs) to involve colleagues from across the organisation in discovery. We connect evidence with opportunities and explore several possible solutions before agreeing what to investigate and test.",
-      "I also use production A/B testing and Maze to explore design changes. My Maze work includes internal checkout testing. After release, I review behaviour and feedback to understand what changed and where more work is needed.",
+      "I also use production A/B testing and Maze to explore design changes. My Maze work includes internal prototype testing. After release, I review behaviour and feedback to understand what changed and where more work is needed.",
     ],
   },
   {
@@ -88,10 +95,10 @@ export const approachSections: readonly PortfolioSection[] = [
       "atomic design",
     ],
     paragraphs: [
-      `I lead design across Fruugo's B2B merchant software and consumer marketplace, setting design direction and acting as the main contact for UX across the business. I work with colleagues and external partners to keep our products aligned with a shared design language.`,
+      "I have developed six designers across networx, Incommunities and Fruugo, supporting through coaching on UX best practice, accessibility and design systems, design reviews and pairing on live work. At Fruugo, I supported a colleague’s progression to Lead UX Designer.",
+      "I set design direction across Fruugo’s B2B merchant software and consumer marketplace, working with Product and Engineering to keep customer journeys and shared patterns coherent.",
       `I worked with Product to introduce embedded designers into the Shop, Retailer and Onboarding teams. This gave each product team a named design contact involved in its day-to-day work. We meet weekly to share findings, support one another and maintain consistency across products.`,
       `I have led end-to-end recruitment and onboarding for designers across Fruugo, Incommunities and networx. At Fruugo, this included maternity cover and a permanent position. I defined roles, worked with HR and recruitment on shortlisting, and interviewed candidates alongside my delivery work. I then handled onboarding, including software access, product context and a clear route to support.`,
-      `I also helped reshape a colleague's role to support their progression into a lead position, reflecting the responsibility they had taken on and the expectations of the business.`,
       `Mentoring is part of how I work day to day. During our move from Adobe XD to Figma, I shared what I had learned about the tools and frontend implementation. I also helped designers apply atomic design so they could work confidently with reusable components.`,
       `For a recent CTA update across Marketplace and the Merchant Portal, another designer and I agreed the shared approach. She then owned the Marketplace research and design changes across the affected pages. This let us improve consistency across products while giving her ownership of a substantial piece of work.`,
     ],
@@ -111,7 +118,7 @@ export const approachSections: readonly PortfolioSection[] = [
       "review the output against the user need",
     ],
     paragraphs: [
-      `I use AI to explore ideas, prototype interfaces and reduce repetitive work. For Huugo, Fruugo's AI shopping assistant, I took a standalone proof of concept into marketplace integration, starting with the Netherlands. I created reusable workflows for country-specific scenes, character variants and campaign assets, including 156 advertising variants across 13 languages and 12 sizes.`,
+      `I use AI to explore ideas, prototype interfaces and reduce repetitive work. For Huugo, Fruugo's AI shopping assistant, I took a standalone proof of concept into marketplace integration, starting with the Netherlands. I created reusable workflows for country-specific scenes, character variants and campaign assets, including 156 advertising variants across 13 languages and 12 sizes. These reduced repetitive production work for Design and Marketing, with human review and third-party IP guardrails retained.`,
       `I developed a repeatable workflow for SaaS-style product videos, combining AI-assisted production with screen recordings made in Recordly. This lets me produce videos independently with a short turnaround, bringing together work that would typically involve several contributors. I applied the workflow to create a product video for Accessible Trades.`,
       `Building on design-system work since networx, I connected Fruugo’s maintained component library with Figma through Claude and MCP. The workflow is available to Design and Frontend for reviewed updates between design and code, with code changes following our existing commit and review process.`,
       "I am also exploring native Android design through NextRamble, using Material 3 in Figma and a working Jetpack Compose build tested locally on my Samsung Galaxy S23 FE.",
@@ -200,3 +207,12 @@ export const navigation = [
   },
   { id: "contact", number: "08", label: "Contact" },
 ] as const;
+
+export const successMeasurement = {
+  title: "How I measure success",
+  paragraphs: [
+    "I match evaluation to the question: staged production comparisons for released changes, GA4 journey and drop-off analysis, Hotjar recordings, and Maze task testing for prototypes. I use post-release reviews and feedback to understand whether a change addresses the original problem.",
+    "I distinguish delivery evidence, such as a live rollout or a reviewed accessibility fix, from evidence of improved user behaviour. Sequential comparisons and small samples need qualification, and a release alone does not establish a conversion improvement.",
+    "Some results are commercially confidential. I can explain the evaluation approach, my decisions and what the evidence can and cannot establish without sharing restricted figures.",
+  ],
+} as const;

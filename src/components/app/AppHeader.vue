@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, nextTick } from "vue";
 import { profile } from "@/config/profile";
+import { designerPositioning } from "@/data/portfolio";
 import ProfilePortrait from "./ProfilePortrait.vue";
 import SectionNavigation from "./SectionNavigation.vue";
 import ThemeControl from "./ThemeControl.vue";
@@ -41,10 +42,7 @@ onUnmounted(() => {
         <span class="identity-copy">
           <span class="identity-name">{{ profile.name }}</span>
           <span class="identity-role">{{ profile.role }}</span>
-          <span class="identity-focus"
-            >Data-driven lead product designer specialising in UX research,
-            design systems & web accessibility.</span
-          >
+          <span class="identity-focus">{{ designerPositioning.tagline }}</span>
         </span>
       </div>
       <button

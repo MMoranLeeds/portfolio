@@ -32,7 +32,7 @@ test("opens a reusable case study and returns to selected work", async ({
       Math.abs((await page.evaluate(() => window.scrollY)) - position),
     )
     .toBeLessThan(5);
-  await expect(page).toHaveTitle("Matthew Moran | Lead Product Designer");
+  await expect(page).toHaveTitle("Matthew Moran | Lead Product Designer (UX)");
 });
 
 test("direct route loads, browser history works, and the case study is accessible", async ({

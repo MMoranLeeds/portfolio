@@ -1,7 +1,7 @@
 // Shared contact details for the portfolio and printable CV.
 export const profile = {
   name: "Matthew Moran",
-  role: "Lead Product Designer",
+  role: "Lead Product Designer (UX)",
   email: "matthewdm@live.co.uk",
   phone: "07759 952035",
   phoneHref: "tel:+447759952035",

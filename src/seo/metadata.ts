@@ -25,9 +25,9 @@ export function metadataFor(path: string) {
     : missing
       ? "Return to Matthew Moran's portfolio to explore case studies."
       : isCv
-        ? "Matthew Moran’s CV: B2B recruitment software, internal enterprise systems and consumer products, with design leadership, accessibility and frontend development."
+        ? "Matthew Moran’s CV: Lead Product Designer (UX) across global e-commerce and B2B SaaS, specialising in AI-ready design systems, accessibility and AI products."
         : project?.seoDescription ||
-          "Matthew Moran, Lead Product Designer with 13 years across B2B software, internal tools and consumer products, combining research, accessibility and frontend delivery.";
+          "Matthew Moran, Lead Product Designer (UX) with 13+ years across global e-commerce, B2B SaaS and enterprise systems, specialising in AI-ready design systems, accessibility and AI products.";
   const canonical = new URL(
     project ? `/work/${project.slug}` : normalisedPath,
     site.origin,

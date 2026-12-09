@@ -11,11 +11,11 @@ import { designSystemProject } from "./design-system-integration";
 
 // One ordered registry drives cards, routes, next-study links and prerendering.
 export const projects: Project[] = [
-  cookieConsentProject,
+  huugoProject,
   designSystemProject,
   onboardingProject,
-  huugoProject,
   localisationProject,
+  cookieConsentProject,
   accessibleTradesProject,
   nextRambleProject,
   nextRambleAndroidProject,

@@ -57,7 +57,7 @@ export const cookieConsentProject: Project = {
     summary:
       "Making cookie choices clearer through revised wording and visual hierarchy.",
     outcome:
-      "Delivered clearer consent choices across the marketplace through revised wording, visible alternatives and staged evaluation.",
+      "Rolled out worldwide after a staged production comparison supported the redesigned consent choices and visual hierarchy.",
   },
   overview: {
     rationale:
