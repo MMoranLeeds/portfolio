@@ -11,7 +11,7 @@ export const introVideo = {
     "I'm an accessibility advocate. Inclusive design has shaped much of my career, from the questions I ask in research to the interfaces I help build. At Fruugo, I've owned the company-wide accessibility audit across shopper and merchant products.",
     "I combine research with hands-on development to turn those principles into working products.",
   ],
-  src: "/videos/meet-matt-2.mp4",
+  src: "/videos/meet-matt.mp4",
   poster,
   // Portrait presentation is independent of the source recording dimensions.
   frameAspectRatio: "9 / 16",

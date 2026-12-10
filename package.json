@@ -19,6 +19,7 @@
     "check": "npm run lint && npm run format:check && npm run build",
     "images:optimise": "node scripts/optimise-images.mjs",
     "images:watch": "node scripts/optimise-images.mjs --watch",
+    "videos:optimise": "node scripts/optimise-videos.mjs",
     "predev": "npm run images:optimise",
     "prebuild": "npm run images:optimise",
     "pretype-check": "npm run images:optimise",

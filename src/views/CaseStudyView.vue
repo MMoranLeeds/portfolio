@@ -1,73 +1,58 @@
 <script setup lang="ts">
-import IntroVideoLink from "@/components/app/IntroVideoLink.vue";
-import { computed, onMounted, ref, watch } from "vue";
-import type { ProjectImage } from "@/types/project";
-import ImageLightbox from "@/components/portfolio/ImageLightbox.vue";
-import { useRoute } from "vue-router";
-import { findProject, projects } from "@/data/projects/index";
-import ArrowIcon from "@/components/ui/ArrowIcon.vue";
-import ActionLink from "@/components/ui/ActionLink.vue";
-import ProjectVideoPlayer from "@/components/portfolio/ProjectVideoPlayer.vue";
-import ProjectFigure from "@/components/portfolio/ProjectFigure.vue";
-import PeerReviews from "@/components/portfolio/PeerReviews.vue";
-import { projectPeerReviews } from "@/data/peerReviews";
-import NotFoundView from "./NotFoundView.vue";
-import CaseStudyProgress from "@/components/portfolio/CaseStudyProgress.vue";
-import { caseStudyReading } from "@/utils/caseStudyReading";
-import { projectMobilePreview } from "@/data/projects/shared/mobilePreview";
-import MobileProjectPreview from "@/components/portfolio/MobileProjectPreview.vue";
-import { projectHeaderImage } from "@/data/projects/shared/cardImages";
-import CaseStudyContents from "@/components/portfolio/CaseStudyContents.vue";
-const article = ref<HTMLElement | null>(null);
-const readingEnd = ref<HTMLElement | null>(null);
-const lightbox = ref<InstanceType<typeof ImageLightbox>>();
-const lightboxAvailable = ref(false);
+import IntroVideoLink from '@/components/app/IntroVideoLink.vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import type { ProjectImage } from '@/types/project'
+import ImageLightbox from '@/components/portfolio/ImageLightbox.vue'
+import { useRoute } from 'vue-router'
+import { findProject, projects } from '@/data/projects/index'
+import ArrowIcon from '@/components/ui/ArrowIcon.vue'
+import ActionLink from '@/components/ui/ActionLink.vue'
+import ProjectVideoPlayer from '@/components/portfolio/ProjectVideoPlayer.vue'
+import ProjectFigure from '@/components/portfolio/ProjectFigure.vue'
+import PeerReviews from '@/components/portfolio/PeerReviews.vue'
+import { projectPeerReviews } from '@/data/peerReviews'
+import NotFoundView from './NotFoundView.vue'
+import CaseStudyProgress from '@/components/portfolio/CaseStudyProgress.vue'
+import { caseStudyReading } from '@/utils/caseStudyReading'
+import { projectMobilePreview } from '@/data/projects/shared/mobilePreview'
+import MobileProjectPreview from '@/components/portfolio/MobileProjectPreview.vue'
+import { projectHeaderImage } from '@/data/projects/shared/cardImages'
+import CaseStudyContents from '@/components/portfolio/CaseStudyContents.vue'
+const article = ref<HTMLElement | null>(null)
+const readingEnd = ref<HTMLElement | null>(null)
+const lightbox = ref<InstanceType<typeof ImageLightbox>>()
+const lightboxAvailable = ref(false)
 onMounted(() => {
   lightboxAvailable.value =
-    typeof HTMLDialogElement !== "undefined" &&
-    typeof HTMLDialogElement.prototype.showModal === "function";
-});
+    typeof HTMLDialogElement !== 'undefined' &&
+    typeof HTMLDialogElement.prototype.showModal === 'function'
+})
 const openImage = (image: ProjectImage, trigger: HTMLElement) =>
-  lightbox.value?.open(image, trigger);
-const route = useRoute();
+  lightbox.value?.open(image, trigger)
+const route = useRoute()
 watch(
   () => route.path,
   () => lightbox.value?.close(false),
-);
-const project = computed(() => findProject(String(route.params.slug)));
-const overview = computed(() => project.value?.overview);
+)
+const project = computed(() => findProject(String(route.params.slug)))
+const overview = computed(() => project.value?.overview)
 // Follow the same registry order as the homepage, including future additions.
 const nextProject = computed(() => {
-  if (!project.value || projects.length < 2) return undefined;
-  const index = projects.findIndex((item) => item.slug === project.value?.slug);
-  return index < 0 ? undefined : projects[(index + 1) % projects.length];
-});
-const headerImage = computed(() =>
-  project.value ? projectHeaderImage(project.value) : undefined,
-);
-const mobile = computed(() =>
-  project.value ? projectMobilePreview(project.value) : undefined,
-);
+  if (!project.value || projects.length < 2) return undefined
+  const index = projects.findIndex((item) => item.slug === project.value?.slug)
+  return index < 0 ? undefined : projects[(index + 1) % projects.length]
+})
+const headerImage = computed(() => (project.value ? projectHeaderImage(project.value) : undefined))
+const mobile = computed(() => (project.value ? projectMobilePreview(project.value) : undefined))
 const reading = computed(() =>
-  project.value
-    ? caseStudyReading(project.value, projectPeerReviews(project.value.slug))
-    : null,
-);
+  project.value ? caseStudyReading(project.value, projectPeerReviews(project.value.slug)) : null,
+)
 const sourceLabel = (id: string) =>
-  project.value?.sources?.find((source) => source.id === id)?.publisher ||
-  "Source";
+  project.value?.sources?.find((source) => source.id === id)?.publisher || 'Source'
 </script>
 <template>
-  <article
-    v-if="project"
-    ref="article"
-    class="case-study"
-    aria-labelledby="case-study-title"
-  >
-    <RouterLink
-      class="action-link case-return case-return--top"
-      to="/#case-studies"
-    >
+  <article v-if="project" ref="article" class="case-study" aria-labelledby="case-study-title">
+    <RouterLink class="action-link case-return case-return--top" to="/#case-studies">
       <span class="case-return-arrow" aria-hidden="true"><ArrowIcon /></span>
       <span>Back to case studies</span>
     </RouterLink>
@@ -88,19 +73,22 @@ const sourceLabel = (id: string) =>
         Approx. {{ reading.minutes }} min read
       </p>
       <p class="case-summary">{{ project.summary }}</p>
-      <section
-        v-if="overview"
-        class="case-outcome"
-        aria-labelledby="case-outcome-title"
-      >
+      <ProjectVideoPlayer
+        v-if="project.heroVideo"
+        :key="`${project.slug}-hero-video`"
+        :video="project.heroVideo"
+        heading-level="h2"
+        eager
+      />
+      <section v-if="overview" class="case-outcome" aria-labelledby="case-outcome-title">
         <h2 id="case-outcome-title">At a glance</h2>
         <dl class="case-overview">
           <div>
-            <dt>{{ overview.rationaleLabel || "Problem" }}</dt>
+            <dt>{{ overview.rationaleLabel || 'Problem' }}</dt>
             <dd>{{ overview.rationale }}</dd>
           </div>
           <div>
-            <dt>{{ overview.evaluationLabel || "My approach" }}</dt>
+            <dt>{{ overview.evaluationLabel || 'My approach' }}</dt>
             <dd>{{ overview.evaluation }}</dd>
           </div>
           <div>
@@ -125,9 +113,7 @@ const sourceLabel = (id: string) =>
         <div v-if="overview?.launchDate">
           <dt>Launched</dt>
           <dd>
-            <time :datetime="overview.launchDate">{{
-              overview.launchLabel
-            }}</time>
+            <time :datetime="overview.launchDate">{{ overview.launchLabel }}</time>
           </dd>
         </div>
       </dl>
@@ -136,14 +122,11 @@ const sourceLabel = (id: string) =>
       }}</ActionLink>
       <div class="case-intro-video-link"><IntroVideoLink /></div>
     </header>
-    <div
-      class="case-cover-pair"
-      :class="{ 'case-cover-pair--single': !mobile }"
-    >
+    <div class="case-cover-pair" :class="{ 'case-cover-pair--single': !mobile }">
       <ProjectFigure
         v-if="headerImage"
         :image="headerImage"
-        eager
+        :eager="!project.heroVideo"
         :interactive="lightboxAvailable"
         @open="openImage"
       >
@@ -158,9 +141,7 @@ const sourceLabel = (id: string) =>
         </template>
       </ProjectFigure>
     </div>
-    <p v-if="mobile" class="case-mobile-note">
-      {{ mobile.label }} · {{ mobile.caption }}
-    </p>
+    <p v-if="mobile" class="case-mobile-note">{{ mobile.label }} · {{ mobile.caption }}</p>
     <CaseStudyContents :key="project.slug" :sections="project.sections" />
     <section
       v-for="section in project.sections"
@@ -230,7 +211,10 @@ const sourceLabel = (id: string) =>
         <div
           v-if="block.images?.length"
           class="case-image-sequence"
-          :class="{ 'case-image-sequence--grid': block.imageLayout === 'grid' }"
+          :class="{
+            'case-image-sequence--grid': block.imageLayout === 'grid',
+            'case-image-sequence--gallery': block.imageLayout === 'gallery',
+          }"
         >
           <ProjectFigure
             v-for="image in block.images"
@@ -262,7 +246,7 @@ const sourceLabel = (id: string) =>
       <p class="source-intro">
         {{
           project.sourcesIntro ||
-          "Public research accessed 12 October 2026. These are published reports, not open raw datasets. Project delivery is described from my contribution and project notes; proposed capabilities are labelled separately."
+          'Public research accessed 12 October 2026. These are published reports, not open raw datasets. Project delivery is described from my contribution and project notes; proposed capabilities are labelled separately.'
         }}
       </p>
       <ol class="case-source-list">
@@ -272,16 +256,9 @@ const sourceLabel = (id: string) =>
           :key="source.id"
           tabindex="-1"
         >
-          <p class="source-publisher">
-            {{ source.publisher }} · {{ source.date }}
-          </p>
-          <a
-            v-if="source.url"
-            :href="source.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            >{{ source.title
-            }}<span class="visually-hidden"> (opens in a new tab)</span></a
+          <p class="source-publisher">{{ source.publisher }} · {{ source.date }}</p>
+          <a v-if="source.url" :href="source.url" target="_blank" rel="noopener noreferrer"
+            >{{ source.title }}<span class="visually-hidden"> (opens in a new tab)</span></a
           >
           <p v-else class="source-title">{{ source.title }}</p>
           <p>{{ source.note }}</p>
@@ -310,11 +287,7 @@ const sourceLabel = (id: string) =>
       </RouterLink>
     </nav>
     <ImageLightbox ref="lightbox" />
-    <CaseStudyProgress
-      :article="article"
-      :end="readingEnd"
-      :slug="project.slug"
-    />
+    <CaseStudyProgress :article="article" :end="readingEnd" :slug="project.slug" />
   </article>
   <NotFoundView v-else />
 </template>
@@ -393,6 +366,22 @@ const sourceLabel = (id: string) =>
   top: 3%;
   right: 2%;
   z-index: 1;
+}
+.case-image-sequence--gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  align-items: start;
+}
+.case-image-sequence--gallery :deep(.project-figure) {
+  min-width: 0;
+}
+.case-image-sequence--gallery :deep(.figure-label) {
+  min-height: 3.2em;
+}
+@media (min-width: 720px) {
+  .case-image-sequence--gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .case-mobile-note {
   font-size: 0.75rem;
