@@ -1,4 +1,5 @@
-import cardBackground from '@/assets/images/dist/cards/ventura-bg-960.webp'
+import shoppingDemoPoster from '@/assets/images/dist/covers/huugo-shopping-demo-960.avif'
+import cardBackground from '@/assets/images/dist/cards/ventura-bg-960.avif'
 import { projectCover } from '../shared/coverImages'
 import { huugoImage } from './images'
 import type { Project } from '@/types/project'
@@ -68,7 +69,7 @@ export const huugoProject: Project = {
     title: 'From product discovery to basket',
     playLabel: 'Watch the shopping demo · 56 sec',
     src: '/videos/huugo-shopping-demo.mp4',
-    poster: '/images/huugo-shopping-demo.webp',
+    poster: shoppingDemoPoster,
     caption:
       'A desktop walkthrough of Huugo’s product recommendations, basket actions and delivery guidance, helping shoppers make an informed choice.',
     width: 1280,

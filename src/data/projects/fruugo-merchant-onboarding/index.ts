@@ -1,218 +1,212 @@
-import cardBackground from "@/assets/images/dist/cards/golden-gate-bg-960.webp";
-import { projectCover } from "../shared/coverImages";
-import type { Project } from "@/types/project";
-import { onboardingImage } from "./images";
+import cardBackground from '@/assets/images/dist/cards/golden-gate-bg-960.avif'
+import { projectCover } from '../shared/coverImages'
+import type { Project } from '@/types/project'
+import { onboardingImage } from './images'
 
-import mobileFallback from "@/assets/images/mobile-placeholders/fruugo-merchant-onboarding.svg";
+import mobileFallback from '@/assets/images/mobile-placeholders/fruugo-merchant-onboarding.svg'
 
 export const onboardingProject: Project = {
-  slug: "fruugo-merchant-onboarding",
+  slug: 'fruugo-merchant-onboarding',
   overview: {
     rationale:
-      "Reduce the effort of applying to sell on Fruugo, while retaining the information teams needed to assess new merchants.",
+      'Reduce the effort of applying to sell on Fruugo, while retaining the information teams needed to assess new merchants.',
     evaluation:
-      "Moved integration questions to a later stage and clarified guidance. Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
+      'Moved integration questions to a later stage and clarified guidance. Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.',
     outcome:
-      "Delivered a live merchant application with grouped document uploads, clearer financial guidance and technical questions deferred until integration. Competitor research informed the structure; post-launch review combined merchant feedback, behavioural analytics and complete application journeys.",
-    period: "Q4 2025",
+      'Delivered a live merchant application with grouped document uploads, clearer financial guidance and technical questions deferred until integration. Competitor research informed the structure; post-launch review combined merchant feedback, behavioural analytics and complete application journeys.',
+    period: 'Q4 2025',
   },
   mobile: {
     fallbackSrc: mobileFallback,
     ...{
-      label: "Mobile application entry",
-      alt: "Fruugo mobile onboarding page with Start application and Resume application choices.",
-      caption:
-        "The mobile entry point offers clear routes to start or resume an application.",
+      label: 'Mobile application entry',
+      alt: 'Fruugo mobile onboarding page with Start application and Resume application choices.',
+      caption: 'The mobile entry point offers clear routes to start or resume an application.',
     },
   },
   socialPreview: {
-    path: "/images/social/fruugo-merchant-onboarding.png",
+    path: '/images/social/fruugo-merchant-onboarding.png',
     width: 1200,
     height: 630,
-    type: "image/png",
-    alt: "Merchant onboarding at Fruugo case study by Matthew Moran, with the merchant interface.",
+    type: 'image/png',
+    alt: 'Merchant onboarding at Fruugo case study by Matthew Moran, with the merchant interface.',
   },
   card: {
-    summary:
-      "Simplifying B2B onboarding for merchants and the teams assessing their applications.",
+    summary: 'Simplifying B2B onboarding for merchants and the teams assessing their applications.',
     outcome:
-      "Live merchant application with grouped document uploads, clearer financial guidance and technical questions deferred until integration, informed by competitor research.",
+      'Live merchant application with grouped document uploads, clearer financial guidance and technical questions deferred until integration, informed by competitor research.',
     alt: "Desktop homepage for Fruugo's merchant application.",
     header: {
-      label: "",
+      label: '',
       alt: "Desktop homepage for Fruugo's merchant application, matching the case-study card.",
       caption: "The desktop entry point for Fruugo's merchant application.",
-      previewAspectRatio: "12 / 5",
-      previewPosition: "top",
+      previewAspectRatio: '12 / 5',
+      previewPosition: 'top',
     },
   },
-  title: "Merchant onboarding",
-  category: "Fruugo · B2B merchant experience",
+  title: 'Merchant onboarding',
+  category: 'Fruugo · B2B merchant experience',
   summary:
-    "Shortening the application, moving integration questions to the right stage and connecting the information teams need to review new merchants.",
-  role: "UX design, behavioural research, cross-team collaboration and implementation refinement",
-  status: "Live, with ongoing post-launch review",
-  tags: ["B2B onboarding", "Data-informed design", "Cross-team delivery"],
+    'Shortening the application, moving integration questions to the right stage and connecting the information teams need to review new merchants.',
+  role: 'UX design, behavioural research, cross-team collaboration and implementation refinement',
+  status: 'Live, with ongoing post-launch review',
+  tags: ['B2B onboarding', 'Data-informed design', 'Cross-team delivery'],
   seoDescription:
-    "How Matthew Moran redesigned Fruugo’s B2B merchant onboarding, connecting clearer guidance, manageable document uploads and the information teams need to review applications.",
+    'How Matthew Moran redesigned Fruugo’s B2B merchant onboarding, connecting clearer guidance, manageable document uploads and the information teams need to review applications.',
   cover: {
     cardBackground,
-    ...projectCover("fruugo-merchant-onboarding"),
+    ...projectCover('fruugo-merchant-onboarding'),
     alt: "Perspective presentation of Fruugo's merchant onboarding interface, showing document requirements, upload controls and completion progress.",
-    caption:
-      "Merchant onboarding interface presented as a perspective cover illustration.",
+    caption: 'Merchant onboarding interface presented as a perspective cover illustration.',
     width: 960,
     height: 400,
   },
   sections: [
     {
-      id: "problem",
-      title: "The problem and goal",
+      id: 'problem',
+      title: 'The problem and goal',
       paragraphs: [
-        "Fruugo’s B2B onboarding service connects prospective merchants with the teams reviewing, verifying and integrating their businesses. The application asked for information before it was needed, mixing initial assessment with later technical integration requirements and adding effort for merchants.",
-        "The challenge was to reduce effort for business applicants while retaining the information internal teams needed at each stage. Competitor application reviews informed the design goal and the sequencing of questions.",
+        'Fruugo’s B2B onboarding service connects prospective merchants with the teams reviewing, verifying and integrating their businesses. The application asked for information before it was needed, mixing initial assessment with later technical integration requirements and adding effort for merchants.',
+        'The challenge was to reduce effort for business applicants while retaining the information internal teams needed at each stage. Competitor application reviews informed the design goal and the sequencing of questions.',
       ],
     },
     {
-      id: "contribution",
-      title: "My role and collaboration",
+      id: 'contribution',
+      title: 'My role and collaboration',
       paragraphs: [
-        "I worked with Product, Sales, Account Management, Technical Integration and Engineering to simplify the application and agree which information belonged at each stage.",
-        "I led the form design changes and used Hotjar recordings and GA4 journey data to refine the implementation. The work also involved coordinating with process automation engineers so teams could access information already provided.",
+        'I worked with Product, Sales, Account Management, Technical Integration and Engineering to simplify the application and agree which information belonged at each stage.',
+        'I led the form design changes and used Hotjar recordings and GA4 journey data to refine the implementation. The work also involved coordinating with process automation engineers so teams could access information already provided.',
       ],
     },
     {
-      id: "research",
-      title: "Research and findings",
+      id: 'research',
+      title: 'Research and findings',
       paragraphs: [
-        "Hotjar recordings and GA4 drop-off points helped us investigate how merchants completed the application. Recordings showed reliance on browser translation plugins and uncertainty around required financial and tax information. The plugins did not always translate the experience reliably.",
-        "A specific problem was the gap between familiar formatting and technical validation. Merchants added spaces or dashes to identifiers such as IBAN, BIC and sales tax/VAT numbers, but the application rejected inputs that did not match its formatting rules. To the merchant, the information could look correct without being accepted by the system.",
-        "The original application spread questions across three input columns and mixed integration requirements with product declarations. These findings informed clearer grouping, fewer low-value questions and more explicit formatting guidance.",
+        'Hotjar recordings and GA4 drop-off points helped us investigate how merchants completed the application. Recordings showed reliance on browser translation plugins and uncertainty around required financial and tax information. The plugins did not always translate the experience reliably.',
+        'A specific problem was the gap between familiar formatting and technical validation. Merchants added spaces or dashes to identifiers such as IBAN, BIC and sales tax/VAT numbers, but the application rejected inputs that did not match its formatting rules. To the merchant, the information could look correct without being accepted by the system.',
+        'The original application spread questions across three input columns and mixed integration requirements with product declarations. These findings informed clearer grouping, fewer low-value questions and more explicit formatting guidance.',
       ],
     },
     {
-      id: "decisions",
-      title: "Design approach and decisions",
+      id: 'decisions',
+      title: 'Design approach and decisions',
       paragraphs: [
-        "The redesign connected the external merchant journey with the internal operational workflow. It separated reducing the amount we asked from improving how we asked it. Some requirements moved to integration, some questions were removed, and others became more specific so the information would be useful to the teams receiving it.",
+        'The redesign connected the external merchant journey with the internal operational workflow. It separated reducing the amount we asked from improving how we asked it. Some requirements moved to integration, some questions were removed, and others became more specific so the information would be useful to the teams receiving it.',
       ],
       blocks: [
         {
-          id: "information-at-the-right-stage",
-          title: "Agree what belongs in the application",
+          id: 'information-at-the-right-stage',
+          title: 'Agree what belongs in the application',
           paragraphs: [
-            "The hardest decision was agreeing which questions to remove or move. Sales wanted enough information to assess prospective merchants, while Technical Integration wanted the details needed to connect their systems. Both teams had valid needs, but collecting everything upfront made the application longer before a merchant had been assessed.",
-            "I brought the application journey into those discussions to make the effort required visible. This helped us agree that the application should capture enough information to assess suitability, with further technical details collected during direct contact with the integration team.",
-            "Moving questions also meant making sure teams could access information already provided. I worked with the engineering team responsible for process automation on a shared data flow between the CRM and internal tools. The approach kept merchant information in sync across systems, with teams requesting additional details when they were needed.",
+            'The hardest decision was agreeing which questions to remove or move. Sales wanted enough information to assess prospective merchants, while Technical Integration wanted the details needed to connect their systems. Both teams had valid needs, but collecting everything upfront made the application longer before a merchant had been assessed.',
+            'I brought the application journey into those discussions to make the effort required visible. This helped us agree that the application should capture enough information to assess suitability, with further technical details collected during direct contact with the integration team.',
+            'Moving questions also meant making sure teams could access information already provided. I worked with the engineering team responsible for process automation on a shared data flow between the CRM and internal tools. The approach kept merchant information in sync across systems, with teams requesting additional details when they were needed.',
           ],
         },
         {
-          id: "useful-questions",
-          title: "Replace declarations with useful information",
+          id: 'useful-questions',
+          title: 'Replace declarations with useful information',
           paragraphs: [
-            "“Do you sell recognised brands?” offered a yes/no declaration that was difficult to verify and gave integration teams little detail. This was replaced with specific brand information to support prioritisation. The Figma design separates third-party brands, own brands and contextual guidance, rather than relying on a broad assertion.",
-            "“Product images meet Fruugo image requirements” was removed entirely. A self-declared answer did not establish image quality, so retaining the question added work without dependable evidence.",
-            "The original three-column page mixed several topics. The design groups related information and uses fewer input columns, with guidance alongside the relevant questions. This makes the intended reading order clearer without treating a lower question count as the only measure of improvement.",
+            '“Do you sell recognised brands?” offered a yes/no declaration that was difficult to verify and gave integration teams little detail. This was replaced with specific brand information to support prioritisation. The Figma design separates third-party brands, own brands and contextual guidance, rather than relying on a broad assertion.',
+            '“Product images meet Fruugo image requirements” was removed entirely. A self-declared answer did not establish image quality, so retaining the question added work without dependable evidence.',
+            'The original three-column page mixed several topics. The design groups related information and uses fewer input columns, with guidance alongside the relevant questions. This makes the intended reading order clearer without treating a lower question count as the only measure of improvement.',
           ],
           images: [
             onboardingImage(
-              "before-products",
-              "Before · original application",
-              "Original integration and product page with three columns of inputs, including recognised-brand and image-compliance yes/no questions.",
-              "The original page mixed integration preferences with product declarations. The recognised-brand and image-compliance questions provided limited evidence for later decisions.",
+              'before-products',
+              'Before · original application',
+              'Original integration and product page with three columns of inputs, including recognised-brand and image-compliance yes/no questions.',
+              'The original page mixed integration preferences with product declarations. The recognised-brand and image-compliance questions provided limited evidence for later decisions.',
             ),
             onboardingImage(
-              "after-brands",
-              "After · Figma design",
-              "Figma brand and category design with separate third-party and own-brand groups, brand names and contextual support guidance.",
-              "Specific brand names and contextual guidance give integration teams more useful information than a broad yes/no declaration.",
-            ),
-          ],
-        },
-        {
-          id: "format-support",
-          title: "Make financial details easier to enter",
-          paragraphs: [
-            "Merchants entered banking and tax identifiers using familiar spaces and dashes, but the form rejected them without explaining why.",
-            "I introduced input masking, clearer inline guidance and expanded IBAN and SWIFT/BIC labels. These changes explain the required format at the point of entry and help merchants correct errors.",
-          ],
-          images: [
-            onboardingImage(
-              "before-payment",
-              "Before · original application",
-              "Original payment page with account-holder, BIC and IBAN fields arranged across three columns. Populated values are redacted.",
-              "Short identifier labels offered limited guidance, while recordings showed merchants struggling with the required input formats.",
-            ),
-            onboardingImage(
-              "after-bank-routing",
-              "After · Figma design",
-              "Revised banking details with expanded IBAN and SWIFT/BIC labels and guidance about the selected currency and banking region. Values are redacted.",
-              "Clearer labels and contextual guidance explain which banking information is required.",
+              'after-brands',
+              'After · Figma design',
+              'Figma brand and category design with separate third-party and own-brand groups, brand names and contextual support guidance.',
+              'Specific brand names and contextual guidance give integration teams more useful information than a broad yes/no declaration.',
             ),
           ],
         },
         {
-          id: "contextual-guidance",
-          title: "Make document requirements clear and manageable",
+          id: 'format-support',
+          title: 'Make financial details easier to enter',
           paragraphs: [
-            "I brought the document checklist, upload controls and progress together, with clear descriptions of what merchants needed to provide.",
-            "The interface explains that they can return later to gather missing documents. This makes the requirements easier to manage without forcing completion in one sitting.",
+            'Merchants entered banking and tax identifiers using familiar spaces and dashes, but the form rejected them without explaining why.',
+            'I introduced input masking, clearer inline guidance and expanded IBAN and SWIFT/BIC labels. These changes explain the required format at the point of entry and help merchants correct errors.',
           ],
           images: [
             onboardingImage(
-              "after-document-guidance",
-              "Design detail · Figma",
-              "Revised document-upload screen with a requirements checklist, document categories, completion progress and guidance on returning later. File identifiers are redacted.",
-              "Document requirements sit alongside the upload controls, helping merchants understand what to provide and what remains to complete.",
+              'before-payment',
+              'Before · original application',
+              'Original payment page with account-holder, BIC and IBAN fields arranged across three columns. Populated values are redacted.',
+              'Short identifier labels offered limited guidance, while recordings showed merchants struggling with the required input formats.',
+            ),
+            onboardingImage(
+              'after-bank-routing',
+              'After · Figma design',
+              'Revised banking details with expanded IBAN and SWIFT/BIC labels and guidance about the selected currency and banking region. Values are redacted.',
+              'Clearer labels and contextual guidance explain which banking information is required.',
+            ),
+          ],
+        },
+        {
+          id: 'contextual-guidance',
+          title: 'Make document requirements clear and manageable',
+          paragraphs: [
+            'I brought the document checklist, upload controls and progress together, with clear descriptions of what merchants needed to provide.',
+            'The interface explains that they can return later to gather missing documents. This makes the requirements easier to manage without forcing completion in one sitting.',
+          ],
+          images: [
+            onboardingImage(
+              'after-document-guidance',
+              'Design detail · Figma',
+              'Revised document-upload screen with a requirements checklist, document categories, completion progress and guidance on returning later. File identifiers are redacted.',
+              'Document requirements sit alongside the upload controls, helping merchants understand what to provide and what remains to complete.',
             ),
           ],
         },
       ],
     },
     {
-      id: "validation",
-      title: "Validation and iteration",
+      id: 'validation',
+      title: 'Validation and iteration',
       paragraphs: [
-        "After launch, we reviewed recordings and journey data alongside the feedback collected at the end of the application. This helped us investigate both completion behaviour and how merchants felt about the effort involved.",
+        'After launch, we reviewed recordings and journey data alongside the feedback collected at the end of the application. This helped us investigate both completion behaviour and how merchants felt about the effort involved.',
       ],
     },
     {
-      id: "delivery",
-      title: "Delivery and outcomes",
+      id: 'delivery',
+      title: 'Delivery and outcomes',
       paragraphs: [
-        "I worked with Engineering to connect application information with the CRM and relevant internal tools, helping teams access information merchants had already provided as applications progressed.",
-        "Delivered a redesigned merchant application with clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage.",
-        "I reviewed complete application journeys to identify remaining friction.",
-        "Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.",
+        'I worked with Engineering to connect application information with the CRM and relevant internal tools, helping teams access information merchants had already provided as applications progressed.',
+        'Delivered a redesigned merchant application with clearer financial guidance, more manageable document uploads and technical integration questions moved to a later stage.',
+        'I reviewed complete application journeys to identify remaining friction.',
+        'Post-launch evaluation combined merchant feedback, behavioural analytics and reviews of complete application journeys.',
       ],
       evidence: [
         {
-          value: "Clearer guidance",
-          label: "Financial details",
-          detail:
-            "Expanded labels and contextual guidance explain required information.",
+          value: 'Clearer guidance',
+          label: 'Financial details',
+          detail: 'Expanded labels and contextual guidance explain required information.',
         },
         {
-          value: "Manageable uploads",
-          label: "Document preparation",
-          detail:
-            "Grouped document titles, upload controls and progress in one view.",
+          value: 'Manageable uploads',
+          label: 'Document preparation',
+          detail: 'Grouped document titles, upload controls and progress in one view.',
         },
         {
-          value: "Staged information",
-          label: "Application scope",
-          detail:
-            "Moved technical integration questions to the stage where teams need them.",
+          value: 'Staged information',
+          label: 'Application scope',
+          detail: 'Moved technical integration questions to the stage where teams need them.',
         },
       ],
     },
     {
-      id: "learning",
-      title: "Learning and next steps",
+      id: 'learning',
+      title: 'Learning and next steps',
       paragraphs: [
-        "This project reinforced that simplifying onboarding depends on agreeing when information is needed, as well as improving the form itself. Showing the effort involved helped me build agreement across teams, while the shared data flow supported their work after the application.",
-        "The next step is to build on the early feedback by examining completion rates, typical completion times and where merchants still leave the journey. Reviewing these alongside verification quality and application-review effort would help identify further improvements for merchants and internal teams.",
+        'This project reinforced that simplifying onboarding depends on agreeing when information is needed, as well as improving the form itself. Showing the effort involved helped me build agreement across teams, while the shared data flow supported their work after the application.',
+        'The next step is to build on the early feedback by examining completion rates, typical completion times and where merchants still leave the journey. Reviewing these alongside verification quality and application-review effort would help identify further improvements for merchants and internal teams.',
       ],
     },
   ],
-};
+}

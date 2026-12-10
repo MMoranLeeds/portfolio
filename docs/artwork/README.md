@@ -20,7 +20,7 @@ JS
 npm run images:optimise
 ```
 
-The optimiser reads the PNG original and creates the responsive WebP files. It does not render the SVG automatically.
+The optimiser reads the PNG original and creates the responsive AVIF files. It does not render the SVG automatically.
 
 ## Independent article imagery
 

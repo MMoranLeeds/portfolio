@@ -1,106 +1,106 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, watch } from "vue";
-import { useDialogMotion } from "@/composables/useDialogMotion";
-import { useRoute } from "vue-router";
-import portrait from "@/assets/images/dist/profile.webp";
-import ProfilePortrait from "./ProfilePortrait.vue";
-import ActionLink from "@/components/ui/ActionLink.vue";
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { useDialogMotion } from '@/composables/useDialogMotion'
+import { useRoute } from 'vue-router'
+import portrait from '@/assets/images/dist/profile.avif'
+import ProfilePortrait from './ProfilePortrait.vue'
+import ActionLink from '@/components/ui/ActionLink.vue'
 
-const route = useRoute();
-const panel = ref<HTMLDialogElement>();
-const dialogMotion = useDialogMotion(panel);
-const contentPanel = ref<HTMLElement>();
-const trigger = ref<HTMLButtonElement>();
-const closeButton = ref<HTMLButtonElement>();
-const available = ref(false);
-const expanded = ref(false);
+const route = useRoute()
+const panel = ref<HTMLDialogElement>()
+const dialogMotion = useDialogMotion(panel)
+const contentPanel = ref<HTMLElement>()
+const trigger = ref<HTMLButtonElement>()
+const closeButton = ref<HTMLButtonElement>()
+const available = ref(false)
+const expanded = ref(false)
 
-let disposed = false;
-let restoreFocus = true;
-let backgroundPointer = false;
-let previousOverflow = "";
-let previousGutter = "";
-let scrollLocked = false;
+let disposed = false
+let restoreFocus = true
+let backgroundPointer = false
+let previousOverflow = ''
+let previousGutter = ''
+let scrollLocked = false
 
 function restoreScroll() {
-  if (!scrollLocked) return;
+  if (!scrollLocked) return
 
-  document.documentElement.style.overflow = previousOverflow;
-  document.documentElement.style.scrollbarGutter = previousGutter;
-  scrollLocked = false;
+  document.documentElement.style.overflow = previousOverflow
+  document.documentElement.style.scrollbarGutter = previousGutter
+  scrollLocked = false
 }
 
 function open() {
-  if (!available.value || !panel.value || panel.value.open) return;
+  if (!available.value || !panel.value || panel.value.open) return
 
-  previousOverflow = document.documentElement.style.overflow;
-  previousGutter = document.documentElement.style.scrollbarGutter;
+  previousOverflow = document.documentElement.style.overflow
+  previousGutter = document.documentElement.style.scrollbarGutter
 
-  document.documentElement.style.overflow = "hidden";
-  document.documentElement.style.scrollbarGutter = "stable";
-  scrollLocked = true;
-  restoreFocus = true;
+  document.documentElement.style.overflow = 'hidden'
+  document.documentElement.style.scrollbarGutter = 'stable'
+  scrollLocked = true
+  restoreFocus = true
 
   try {
-    panel.value.showModal();
-    dialogMotion.enter();
+    panel.value.showModal()
+    dialogMotion.enter()
 
-    if (contentPanel.value) contentPanel.value.scrollTop = 0;
+    if (contentPanel.value) contentPanel.value.scrollTop = 0
 
-    expanded.value = true;
-    closeButton.value?.focus({ preventScroll: true });
+    expanded.value = true
+    closeButton.value?.focus({ preventScroll: true })
   } catch {
-    restoreScroll();
+    restoreScroll()
   }
 }
 
 function closed() {
-  dialogMotion.reset();
-  expanded.value = false;
-  backgroundPointer = false;
-  restoreScroll();
+  dialogMotion.reset()
+  expanded.value = false
+  backgroundPointer = false
+  restoreScroll()
 
   if (!disposed && restoreFocus && trigger.value?.isConnected) {
-    trigger.value.focus({ preventScroll: true });
+    trigger.value.focus({ preventScroll: true })
   }
 }
 
 function close(returnToPhoto = true) {
-  restoreFocus = returnToPhoto;
-  dialogMotion.close(!returnToPhoto);
+  restoreFocus = returnToPhoto
+  dialogMotion.close(!returnToPhoto)
 }
 
 function outside(event: MouseEvent) {
-  if (event.target !== panel.value || !contentPanel.value) return false;
+  if (event.target !== panel.value || !contentPanel.value) return false
 
-  const bounds = contentPanel.value.getBoundingClientRect();
+  const bounds = contentPanel.value.getBoundingClientRect()
 
   return (
     event.clientX < bounds.left ||
     event.clientX > bounds.right ||
     event.clientY < bounds.top ||
     event.clientY > bounds.bottom
-  );
+  )
 }
 
 onMounted(() => {
   available.value =
-    typeof HTMLDialogElement !== "undefined" &&
-    typeof HTMLDialogElement.prototype.showModal === "function";
-});
+    typeof HTMLDialogElement !== 'undefined' &&
+    typeof HTMLDialogElement.prototype.showModal === 'function'
+})
 
 watch(
   () => route.fullPath,
   () => {
-    if (panel.value?.open) close(false);
+    if (panel.value?.open) close(false)
   },
-);
+)
 
 onBeforeUnmount(() => {
-  disposed = true;
-  panel.value?.close();
-  restoreScroll();
-});
+  disposed = true
+  panel.value?.close()
+  restoreScroll()
+})
 </script>
 
 <template>
@@ -133,23 +133,15 @@ onBeforeUnmount(() => {
       @pointerup="backgroundPointer = backgroundPointer && outside($event)"
       @pointercancel="backgroundPointer = false"
       @click="
-        if (backgroundPointer && outside($event)) close();
-        backgroundPointer = false;
+        if (backgroundPointer && outside($event)) close()
+        backgroundPointer = false
       "
     >
-      <button
-        ref="closeButton"
-        class="meet-matt-close dialog-close"
-        type="button"
-        @click="close()"
-      >
+      <button ref="closeButton" class="meet-matt-close dialog-close" type="button" @click="close()">
         Close <span aria-hidden="true">×</span>
       </button>
 
-      <div
-        ref="contentPanel"
-        class="meet-matt-panel dialog-surface dialog-panel"
-      >
+      <div ref="contentPanel" class="meet-matt-panel dialog-surface dialog-panel">
         <div class="meet-matt-content">
           <img
             class="meet-matt-photo"
@@ -164,34 +156,28 @@ onBeforeUnmount(() => {
             <h2 id="meet-matt-heading">Hi, I'm Matt.</h2>
 
             <p>
-              I'm a Lead Product Designer based in West Yorkshire. I enjoy
-              understanding what makes something difficult to use, then working
-              with people to make it clearer.
+              I'm a Lead Product Designer based in West Yorkshire. I enjoy understanding what makes
+              something difficult to use, then working with people to make it clearer.
             </p>
 
             <p>
-              I'm an accessibility advocate. Inclusive design has shaped much of
-              my career, from the questions I ask in research to the interfaces
-              I help build. At Fruugo, I've owned the company-wide accessibility
-              audit across shopper and merchant products.
+              I'm an accessibility advocate. Inclusive design has shaped much of my career, from the
+              questions I ask in research to the interfaces I help build. At Fruugo, I've owned the
+              company-wide accessibility audit across shopper and merchant products.
             </p>
 
             <p>
-              I combine research with hands-on development to turn those
-              principles into working products.
+              I combine research with hands-on development to turn those principles into working
+              products.
             </p>
 
             <div class="meet-matt-actions">
-              <RouterLink
-                v-slot="{ href, navigate }"
-                to="/#case-studies"
-                custom
-              >
+              <RouterLink v-slot="{ href, navigate }" to="/#case-studies" custom>
                 <ActionLink
                   :href="href"
                   @click="
-                    close(false);
-                    navigate($event);
+                    close(false)
+                    navigate($event)
                   "
                 >
                   Explore my work
@@ -202,8 +188,8 @@ onBeforeUnmount(() => {
                 <ActionLink
                   :href="href"
                   @click="
-                    close(false);
-                    navigate($event);
+                    close(false)
+                    navigate($event)
                   "
                 >
                   Get in touch
@@ -254,7 +240,6 @@ onBeforeUnmount(() => {
 
 .meet-matt-trigger:focus-visible .meet-matt-badge {
   animation: scalePop 350ms ease;
-
 }
 
 .meet-matt-badge {
@@ -326,7 +311,6 @@ onBeforeUnmount(() => {
   0%,
   100% {
     scale: 1;
-    
   }
 
   50% {
@@ -335,23 +319,21 @@ onBeforeUnmount(() => {
 }
 
 /* Honour an explicit reduced-motion choice in the portfolio. */
-:global(:root[data-motion="reduce"] .meet-matt-badge) {
+:global(:root[data-motion='reduce'] .meet-matt-badge) {
   animation: none !important;
 }
 
-:global(:root[data-motion="reduce"] .meet-matt-trigger .profile-portrait) {
+:global(:root[data-motion='reduce'] .meet-matt-trigger .profile-portrait) {
   transition: none !important;
 }
 
 /* Follow the device setting unless full motion was explicitly selected. */
 @media (prefers-reduced-motion: reduce) {
-  :global(:root:not([data-motion="full"]) .meet-matt-badge) {
+  :global(:root:not([data-motion='full']) .meet-matt-badge) {
     animation: none !important;
   }
 
-  :global(
-    :root:not([data-motion="full"]) .meet-matt-trigger .profile-portrait
-  ) {
+  :global(:root:not([data-motion='full']) .meet-matt-trigger .profile-portrait) {
     transition: none !important;
   }
 }

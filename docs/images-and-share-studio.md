@@ -2,7 +2,7 @@
 
 ## Source and generated images
 
-Place imported source imagery in `src/assets/images/original/`. The optimiser also processes raster images from `public/images/` into responsive WebP variants and metadata in `src/assets/images/dist/`.
+Place imported source imagery in `src/assets/images/original/`. The optimiser also processes raster images from `public/images/` into responsive AVIF variants and metadata in `src/assets/images/dist/`.
 
 ```bash
 npm run images:optimise

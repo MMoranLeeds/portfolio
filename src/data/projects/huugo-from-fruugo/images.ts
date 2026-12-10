@@ -1,7 +1,7 @@
 import metadata from '@/assets/images/dist/metadata.json'
 import type { ProjectImage } from '@/types/project'
 
-const files = import.meta.glob<string>('/src/assets/images/dist/huugo/*.webp', {
+const files = import.meta.glob<string>('/src/assets/images/dist/huugo/*.avif', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -40,7 +40,7 @@ export function huugoImage(
 ): ProjectImage {
   const stem = `huugo/${name}`
   const variants = ['-320', '-640', '-960', ''].map((suffix) => {
-    const key = `${stem}${suffix}.webp`
+    const key = `${stem}${suffix}.avif`
     const src = files[`/src/assets/images/dist/${key}`]
     const size = dimensions[key]
     if (!src || !size)

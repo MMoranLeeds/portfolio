@@ -33,7 +33,7 @@ is a separate local command, so commit the optimised MP4 in `public/videos/`
 before deploying. The originals directory is already ignored by Git. Neither
 version of the MP4 is included in this update download.
 
-The supplied poster is `public/images/huugo-shopping-demo.webp`, extracted from
+The poster is generated as `src/assets/images/dist/covers/huugo-shopping-demo-960.avif` from `public/images/huugo-shopping-demo.webp`, extracted from
 the actual recording. It loads eagerly. The silent demo automatically plays when at least half the player
 is visible, provided neither system nor portfolio settings request reduced motion
 and data saving is not enabled. Otherwise the poster retains a Play button.
@@ -75,7 +75,7 @@ current product availability or guaranteed delivery dates.
 The creative-workflow section includes eight individually labelled and enlargeable
 examples, in four columns on wider layouts and two columns on narrow screens.
 The original supplied PNGs are in `src/assets/images/original/huugo/`, with filenames
-starting `variant-`. The existing image optimiser creates responsive WebP copies
+starting `variant-`. The existing image optimiser creates responsive AVIF copies
 when running `npm run dev` or `npm run build`; it can also be run directly:
 
 ```bash

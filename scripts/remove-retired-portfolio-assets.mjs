@@ -14,17 +14,22 @@ export async function removeRetiredPortfolioAssets() {
     await rm(new URL(`../${retired}`, import.meta.url), { force: true })
   }
   for (const name of ['merchant-english', 'merchant-chinese']) {
-    for (const extension of ['png', 'jpg', 'jpeg', 'webp']) {
+    for (const extension of ['png', 'jpg', 'jpeg', 'webp', 'avif']) {
       await rm(
         new URL(`../src/assets/images/original/localisation/${name}.${extension}`, import.meta.url),
         { force: true },
       )
     }
-    for (const suffix of ['', '-320', '-640', '-960']) {
-      await rm(
-        new URL(`../src/assets/images/dist/localisation/${name}${suffix}.webp`, import.meta.url),
-        { force: true },
-      )
+    for (const extension of ['webp', 'avif']) {
+      for (const suffix of ['', '-320', '-640', '-960']) {
+        await rm(
+          new URL(
+            `../src/assets/images/dist/localisation/${name}${suffix}.${extension}`,
+            import.meta.url,
+          ),
+          { force: true },
+        )
+      }
     }
   }
 }

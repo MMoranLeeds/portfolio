@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import portrait from "@/assets/images/dist/profile.webp";
-import portraitSmall from "@/assets/images/dist/profile-320.webp";
+import portrait from '@/assets/images/dist/profile.avif'
+import portraitSmall from '@/assets/images/dist/profile-320.avif'
 </script>
 
 <template>

@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import type { Project } from "@/types/project";
-import { projectCardImage } from "@/data/projects/shared/cardImages";
-import { projectMobilePreview } from "@/data/projects/shared/mobilePreview";
-import MobileProjectPreview from "./MobileProjectPreview.vue";
-import nativeArtworkBackground from "@/assets/images/dist/cards/golden-gate-dark-bg.webp";
-import artworkBackground from "@/assets/images/dist/cards/tahoe-bg-960.webp";
+import { computed } from 'vue'
+import type { Project } from '@/types/project'
+import { projectCardImage } from '@/data/projects/shared/cardImages'
+import { projectMobilePreview } from '@/data/projects/shared/mobilePreview'
+import MobileProjectPreview from './MobileProjectPreview.vue'
+import nativeArtworkBackground from '@/assets/images/dist/cards/golden-gate-dark-bg.avif'
+import artworkBackground from '@/assets/images/dist/cards/tahoe-bg-960.avif'
 
-const props = defineProps<{ project: Project }>();
-const image = computed(() => projectCardImage(props.project));
-const mobile = computed(() => projectMobilePreview(props.project));
+const props = defineProps<{ project: Project }>()
+const image = computed(() => projectCardImage(props.project))
+const mobile = computed(() => projectMobilePreview(props.project))
 const background = computed(
   () =>
     props.project.cover.cardBackground ||
-    (props.project.card.presentation === "native"
+    (props.project.card.presentation === 'native'
       ? nativeArtworkBackground
-      : props.project.card.presentation === "artwork"
+      : props.project.card.presentation === 'artwork'
         ? artworkBackground
         : undefined),
-);
+)
 </script>
 <template>
   <div
@@ -46,12 +46,7 @@ const background = computed(
       loading="lazy"
       decoding="async"
     />
-    <MobileProjectPreview
-      v-if="mobile"
-      class="project-card-mobile"
-      :preview="mobile"
-      compact
-    />
+    <MobileProjectPreview v-if="mobile" class="project-card-mobile" :preview="mobile" compact />
   </div>
 </template>
 <style scoped>

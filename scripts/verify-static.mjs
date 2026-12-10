@@ -223,7 +223,8 @@ for (const [tag, srcset] of screenshots) {
   for (const [url, descriptor] of candidates) {
     assert(url.startsWith('/assets/'))
     const metadata = await sharp(resolve(`dist${url}`)).metadata()
-    assert.equal(metadata.format, 'webp')
+    assert.equal(metadata.format, 'heif')
+    assert.equal(metadata.compression, 'av1')
     assert.equal(
       metadata.width,
       Number(descriptor.replace('w', '')),
@@ -232,7 +233,7 @@ for (const [tag, srcset] of screenshots) {
   }
 }
 assert(onboarding.includes('After · Figma design'))
-console.log('Seven-section onboarding structure and five responsive WebP figures passed.')
+console.log('Seven-section onboarding structure and five responsive AVIF figures passed.')
 
 // Verify what browsers receive, including full-size figure links and srcset files.
 for (const location of locations) {
@@ -247,6 +248,10 @@ for (const location of locations) {
     !/<a\b[^>]*href="[^"]+\.(png|jpe?g)(?:[?"])/i.test(html),
     'Full-size image links must not request raster originals',
   )
+  assert(
+    imageTags.every((tag) => !/\.(?:webp|png|jpe?g)(?:[?" ,])/.test(tag)),
+    'Application image sources and responsive candidates must use AVIF or SVG',
+  )
   const covers = imageTags.filter(
     (tag) =>
       !tag.includes('class="mobile-preview-image"') &&
@@ -256,9 +261,9 @@ for (const location of locations) {
   )
   if (route === '/work/huugo-from-fruugo') {
     // The demo poster is the opening visual; the historical cover is lazy below it.
-    const poster = imageTags.find((tag) => tag.includes('/images/huugo-shopping-demo.webp'))
+    const poster = imageTags.find((tag) => /huugo-shopping-demo-960[^"]*\.avif/.test(tag))
     assert(poster?.includes('loading="eager"') && poster.includes('fetchpriority="high"'))
-    await access(resolve('dist/images/huugo-shopping-demo.webp'))
+    assert(poster, 'AVIF demo poster must render')
     assert(html.indexOf('id="huugo-shopping-demo"') < html.indexOf('class="case-outcome"'))
     assert(html.includes('/videos/huugo-shopping-demo.mp4'))
     assert(html.includes('/videos/huugo-promotion.mp4'))
@@ -283,7 +288,8 @@ for (const location of locations) {
     assert(candidates.length >= 4, 'Responsive card and cover variants must be present')
     for (const [url, descriptor] of candidates) {
       const info = await sharp(resolve(`dist${url}`)).metadata()
-      assert.equal(info.format, 'webp')
+      assert.equal(info.format, 'heif')
+      assert.equal(info.compression, 'av1')
       assert.equal(info.width, Number(descriptor.slice(0, -1)))
     }
   }
@@ -295,7 +301,7 @@ for (const location of locations) {
     )
 }
 console.log(
-  'All registered card covers and case-study heroes use responsive WebP with correct dimensions and loading priority.',
+  'All registered card covers and case-study heroes use responsive AVIF with correct dimensions and loading priority.',
 )
 
 for (const location of locations.filter((location) =>
@@ -406,7 +412,7 @@ for (const file of [
   )
 }
 assert(
-  !/merchant-(?:english|chinese)-(?!detail)[A-Za-z0-9_-]+\.webp/.test(localisation),
+  !/merchant-(?:english|chinese)-(?!detail)[A-Za-z0-9_-]+\.(?:webp|avif)/.test(localisation),
   'Localisation must not link full dashboards',
 )
 assert(!localisation.includes('full English dashboard'))
@@ -420,7 +426,9 @@ for (const language of ['english', 'chinese']) {
   ]) {
     const names = await fs.readdir(base)
     assert(
-      !names.some((name) => new RegExp(`^${stem}(?:-(?:320|640|960))?\\.(?:png|webp)$`).test(name)),
+      !names.some((name) =>
+        new RegExp(`^${stem}(?:-(?:320|640|960))?\\.(?:png|webp|avif)$`).test(name),
+      ),
       `Retired dashboard remains in ${base}`,
     )
   }
